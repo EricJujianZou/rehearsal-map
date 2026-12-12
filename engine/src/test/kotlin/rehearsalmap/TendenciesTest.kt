@@ -46,12 +46,63 @@ class TendenciesTest {
     // 6 games: a bo3 against Beta, a bo2 against Gamma (game 2 in a later tournament), and one game 1
     // against Beta where a new top laner plays.
     private val games = listOf(
-        game("m1g1", "m1", "2026-01-10 10:00:00", 1, "Beta", listOf("Azir", "Vi", "Rell", "Ahri", "Sylas"), listOf("Rumble", "Vi2", "Orianna", "Varus", "Rell2")),
-        game("m1g2", "m1", "2026-01-10 11:00:00", 2, "Beta", listOf("Azir", "Corki", "Rell", "Ahri", "Jayce"), listOf("Gnar", "Sejuani", "Orianna", "Kaisa", "Nautilus"), alphaWin = false),
-        game("m1g3", "m1", "2026-01-10 12:00:00", 3, "Beta", listOf("Azir", "Corki", "Poppy", "Ahri", "Jayce"), listOf("Sion", "Nidalee", "Hwei", "Draven", "Braum")),
-        game("m2g1", "m2", "2026-02-01 10:00:00", 1, "Gamma", listOf("Azir", "Vi", "Corki", "Ahri", "Sylas"), listOf("Rumble", "Sejuani", "Azir2", "Varus", "Rell2")),
-        game("m2g2", "m2", "2026-02-01 11:00:00", 2, "Gamma", listOf("Vi", "Corki", "Rell", "Ahri", "Jayce"), listOf("Rumble", "Vi2", "Orianna", "Varus", "Nautilus"), tournament = "Cup Summer"),
-        game("m3g1", "m3", "2026-03-01 10:00:00", 1, "Beta", listOf("Azir", "Vi", "Rell", "Yone", "Sylas"), listOf("Gnar", "Vi2", "Orianna", "Kaisa", "Rell2"), alphaTop = "NewTop"),
+        game(
+            "m1g1",
+            "m1",
+            "2026-01-10 10:00:00",
+            1,
+            "Beta",
+            listOf("Azir", "Vi", "Rell", "Ahri", "Sylas"),
+            listOf("Rumble", "Vi2", "Orianna", "Varus", "Rell2")
+        ),
+        game(
+            "m1g2",
+            "m1",
+            "2026-01-10 11:00:00",
+            2,
+            "Beta",
+            listOf("Azir", "Corki", "Rell", "Ahri", "Jayce"),
+            listOf("Gnar", "Sejuani", "Orianna", "Kaisa", "Nautilus"),
+            alphaWin = false
+        ),
+        game(
+            "m1g3",
+            "m1",
+            "2026-01-10 12:00:00",
+            3,
+            "Beta",
+            listOf("Azir", "Corki", "Poppy", "Ahri", "Jayce"),
+            listOf("Sion", "Nidalee", "Hwei", "Draven", "Braum")
+        ),
+        game(
+            "m2g1",
+            "m2",
+            "2026-02-01 10:00:00",
+            1,
+            "Gamma",
+            listOf("Azir", "Vi", "Corki", "Ahri", "Sylas"),
+            listOf("Rumble", "Sejuani", "Azir2", "Varus", "Rell2")
+        ),
+        game(
+            "m2g2",
+            "m2",
+            "2026-02-01 11:00:00",
+            2,
+            "Gamma",
+            listOf("Vi", "Corki", "Rell", "Ahri", "Jayce"),
+            listOf("Rumble", "Vi2", "Orianna", "Varus", "Nautilus"),
+            tournament = "Cup Summer"
+        ),
+        game(
+            "m3g1",
+            "m3",
+            "2026-03-01 10:00:00",
+            1,
+            "Beta",
+            listOf("Azir", "Vi", "Rell", "Yone", "Sylas"),
+            listOf("Gnar", "Vi2", "Orianna", "Kaisa", "Rell2"),
+            alphaTop = "NewTop"
+        ),
     )
     private val alpha = TeamGames("Alpha", games.shuffled(java.util.Random(7)))
 
@@ -63,11 +114,22 @@ class TendenciesTest {
         assertEquals("2026-01-10", t.firstGame)
         assertEquals("2026-03-01", t.lastGame)
         assertEquals(listOf("Cup Spring", "Cup Summer"), t.tournaments)
-        assertEquals(listOf(1 to 3, 2 to 2, 3 to 1), t.byGame.map { it.game to it.games }, "game numbers 4 and 5 have no games and are left out")
+        assertEquals(
+            listOf(1 to 3, 2 to 2, 3 to 1),
+            t.byGame.map { it.game to it.games },
+            "game numbers 4 and 5 have no games and are left out"
+        )
 
         val g1 = t.byGame[0]
         assertEquals(
-            listOf(Rate("Azir", 3, 3), Rate("Sylas", 3, 3), Rate("Vi", 3, 3), Rate("Ahri", 2, 3), Rate("Rell", 2, 3), Rate("Corki", 1, 3)),
+            listOf(
+                Rate("Azir", 3, 3),
+                Rate("Sylas", 3, 3),
+                Rate("Vi", 3, 3),
+                Rate("Ahri", 2, 3),
+                Rate("Rell", 2, 3),
+                Rate("Corki", 1, 3)
+            ),
             g1.bans,
             "top 6 bans of game 1, count then champion id",
         )
@@ -77,7 +139,10 @@ class TendenciesTest {
         assertEquals(listOf(Rate("Varus", 2, 3), Rate("Kaisa", 1, 3)), g1.picks[3].picks)
 
         val g2 = t.byGame[1]
-        assertEquals(listOf(Rate("Ahri", 2, 2), Rate("Corki", 2, 2), Rate("Jayce", 2, 2), Rate("Rell", 2, 2)), g2.bans.take(4))
+        assertEquals(
+            listOf(Rate("Ahri", 2, 2), Rate("Corki", 2, 2), Rate("Jayce", 2, 2), Rate("Rell", 2, 2)),
+            g2.bans.take(4)
+        )
         assertEquals(listOf(Rate("Nautilus", 2, 2)), g2.picks[4].picks)
         assertEquals(listOf(Rate("Sion", 1, 1)), t.byGame[2].picks[0].picks)
     }

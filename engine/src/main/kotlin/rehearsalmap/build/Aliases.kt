@@ -49,7 +49,8 @@ fun aliasTable(champions: List<Pair<String, String>>, hand: List<HandAlias>): Ma
 class ChampionTable(val champions: List<Champion>, private val byName: Map<String, String>) {
     private val byId = champions.associateBy { it.id }
 
-    fun idOf(leaguepediaName: String): String = byName[leaguepediaName] ?: error("champion '$leaguepediaName' was not resolved")
+    fun idOf(leaguepediaName: String): String =
+        byName[leaguepediaName] ?: error("champion '$leaguepediaName' was not resolved")
 
     fun champion(id: String): Champion = byId.getValue(id)
 }
@@ -70,7 +71,8 @@ fun buildChampions(ddragon: List<DdChampion>, rawNames: Collection<String>, hand
     val byName = sortedMapOf<String, String>()
     rawNames.toSortedSet().forEach { name ->
         val key = normalize(name)
-        val id = ddByName[key] ?: ddById[key] ?: ddAliases[key] ?: fallbackId(name).also { extras.putIfAbsent(it, name) }
+        val id =
+            ddByName[key] ?: ddById[key] ?: ddAliases[key] ?: fallbackId(name).also { extras.putIfAbsent(it, name) }
         byName[name] = id
     }
 

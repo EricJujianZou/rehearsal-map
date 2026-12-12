@@ -46,7 +46,11 @@ fun buildTendencies(team: TeamGames): TeamTendencies {
                 RolePicks(
                     role = role,
                     player = mainPlayer(team, games, role),
-                    picks = topRates(games.map { team.side(it).picks.getValue(role).championId }, games.size, TOP_PICKS),
+                    picks = topRates(
+                        games.map { team.side(it).picks.getValue(role).championId },
+                        games.size,
+                        TOP_PICKS
+                    ),
                 )
             },
         )

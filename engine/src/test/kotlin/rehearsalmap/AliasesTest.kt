@@ -21,10 +21,15 @@ class AliasesTest {
 
     @Test
     fun noAliasMapsToTwoChampions() {
-        val owners = committed.champions.flatMap { c -> c.aliases.map { it to c.id } }.groupBy({ it.first }, { it.second })
+        val owners =
+            committed.champions.flatMap { c -> c.aliases.map { it to c.id } }.groupBy({ it.first }, { it.second })
         val shared = owners.filterValues { it.size > 1 }
         assertTrue(shared.isEmpty(), "aliases on two champions: $shared")
-        assertEquals(committed.champions.map { it.id }.sorted(), committed.champions.map { it.id }, "champions sorted by id")
+        assertEquals(
+            committed.champions.map { it.id }.sorted(),
+            committed.champions.map { it.id },
+            "champions sorted by id"
+        )
         committed.champions.forEach { c ->
             assertTrue(c.aliases.all { it == normalize(it) && it.isNotEmpty() }, "${c.id}: aliases must be normalized")
             assertEquals(c.aliases.sorted().distinct(), c.aliases, "${c.id}: aliases sorted and unique")
@@ -35,7 +40,27 @@ class AliasesTest {
     fun everyHandAliasResolvesToItsChampion() {
         val byAlias = committed.champions.flatMap { c -> c.aliases.map { it to c.id } }.toMap()
         loadAliases().forEach { (alias, id) -> assertEquals(id, byAlias[alias], "aliases.txt: $alias=$id") }
-        listOf("j4", "tf", "mf", "gp", "lb", "tk", "xin", "naut", "asol", "kog", "cass", "ez", "voli", "mord", "wukong", "ksante", "kaisa", "reksai", "nunu")
+        listOf(
+            "j4",
+            "tf",
+            "mf",
+            "gp",
+            "lb",
+            "tk",
+            "xin",
+            "naut",
+            "asol",
+            "kog",
+            "cass",
+            "ez",
+            "voli",
+            "mord",
+            "wukong",
+            "ksante",
+            "kaisa",
+            "reksai",
+            "nunu"
+        )
             .forEach { assertTrue(it in byAlias, "ARCH.md requires the alias $it") }
     }
 

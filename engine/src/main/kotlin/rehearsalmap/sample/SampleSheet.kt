@@ -76,7 +76,14 @@ fun sampleDate(day: Int): String {
     }
 }
 
-private class Row(val day: Int, val partner: String, val side: String, val result: String, val champions: MutableList<String>, val notes: String) {
+private class Row(
+    val day: Int,
+    val partner: String,
+    val side: String,
+    val result: String,
+    val champions: MutableList<String>,
+    val notes: String
+) {
     val cells = MutableList(ROLES.size) { "" }
 }
 
@@ -145,7 +152,7 @@ fun sampleSheet(snapshot: Snapshot, champions: ChampionsFile, hand: List<HandAli
         val usedDays = fixedRows.map { rows[it].day }.toSet()
         val candidates = rows.indices.filter { i ->
             i !in fixedRows && rows[i].day !in usedDays &&
-                rows[i].champions.filterIndexed { r, _ -> r != role }.none { it in fix.blocks }
+                    rows[i].champions.filterIndexed { r, _ -> r != role }.none { it in fix.blocks }
         }
         val index = candidates[rng.nextInt(candidates.size)]
         fixedRows += index
@@ -171,7 +178,12 @@ fun sampleSheet(snapshot: Snapshot, champions: ChampionsFile, hand: List<HandAli
             if (row.day == 5) lines += ""
             if (row.day == 10) lines += SAMPLE_HEADER
         }
-        lines += (listOf(sampleDate(row.day), row.partner, row.side, row.result) + row.cells + row.notes).joinToString("\t")
+        lines += (listOf(
+            sampleDate(row.day),
+            row.partner,
+            row.side,
+            row.result
+        ) + row.cells + row.notes).joinToString("\t")
     }
     return lines.joinToString("\n")
 }

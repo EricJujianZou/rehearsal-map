@@ -41,12 +41,24 @@ class SeriesSimulatorTest {
             val picked = mutableSetOf<Int>()
             games.forEachIndexed { index, game ->
                 val picks = (game.aPicks + game.bPicks).toList()
-                assertTrue(picks.all { it in 0 until championCount }, "series $series game ${index + 1}: every role filled")
+                assertTrue(
+                    picks.all { it in 0 until championCount },
+                    "series $series game ${index + 1}: every role filled"
+                )
                 assertEquals(10, picks.toSet().size, "series $series game ${index + 1}: 10 different picks")
                 assertEquals(10, game.bans.toSet().size, "series $series game ${index + 1}: 10 different bans")
-                assertTrue(game.bans.none { it in picks }, "series $series game ${index + 1}: a banned champion was picked")
-                assertTrue(picks.none { it in picked }, "series $series game ${index + 1}: a Fearless-locked champion was picked again")
-                assertTrue(game.bans.none { it in picked }, "series $series game ${index + 1}: a locked champion was banned")
+                assertTrue(
+                    game.bans.none { it in picks },
+                    "series $series game ${index + 1}: a banned champion was picked"
+                )
+                assertTrue(
+                    picks.none { it in picked },
+                    "series $series game ${index + 1}: a Fearless-locked champion was picked again"
+                )
+                assertTrue(
+                    game.bans.none { it in picked },
+                    "series $series game ${index + 1}: a locked champion was banned"
+                )
                 picked += picks
             }
             assertEquals(50, picked.size, "series $series: 50 different champions")

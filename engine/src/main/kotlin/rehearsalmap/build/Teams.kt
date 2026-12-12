@@ -30,7 +30,8 @@ class TeamGames(val page: String, allGames: List<Game>) {
 private fun poolOf(picks: List<Pair<String, Boolean>>): List<ChampionPoolEntry> =
     picks.groupBy({ it.first }, { it.second })
         .map { (id, wins) -> ChampionPoolEntry(id, wins.size, wins.count { it }) }
-        .sortedWith(compareByDescending<ChampionPoolEntry> { it.games }.thenByDescending { it.wins }.thenBy { it.championId })
+        .sortedWith(compareByDescending<ChampionPoolEntry> { it.games }.thenByDescending { it.wins }
+            .thenBy { it.championId })
 
 /**
  * Roster and pools (ARCH.md Engine `build`, Roster): per role the player in that role in the team's most
@@ -59,6 +60,10 @@ fun buildTeam(team: TeamGames): SnapshotTeam {
 /** Series between every ordered pair of snapshot teams, 0 included, sorted by (team, opponent). */
 fun buildHeadToHead(teams: List<TeamGames>): List<HeadToHead> = teams.flatMap { a ->
     teams.filter { it !== a }.map { b ->
-        HeadToHead(a.ref.slug, b.ref.slug, a.games.filter { it.opponentOf(a.page) == b.page }.map { it.matchId }.distinct().size)
+        HeadToHead(
+            a.ref.slug,
+            b.ref.slug,
+            a.games.filter { it.opponentOf(a.page) == b.page }.map { it.matchId }.distinct().size
+        )
     }
 }.sortedWith(compareBy({ it.team }, { it.opponent }))

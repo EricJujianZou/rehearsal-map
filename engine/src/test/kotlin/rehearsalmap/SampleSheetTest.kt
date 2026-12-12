@@ -30,7 +30,8 @@ fun damerauLevenshtein(a: String, b: String): Int {
         for (j in 1..b.length) {
             val cost = if (a[i - 1] == b[j - 1]) 0 else 1
             d[i][j] = minOf(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
-            if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) d[i][j] = minOf(d[i][j], d[i - 2][j - 2] + 1)
+            if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) d[i][j] =
+                minOf(d[i][j], d[i - 2][j - 2] + 1)
         }
     }
     return d[a.length][b.length]
@@ -45,7 +46,8 @@ class SampleSheetTest {
     private val rows = lines.drop(1).filter { it.isNotEmpty() && it != SAMPLE_HEADER }.map { it.split("\t") }
 
     /** Champion cells (role, text) that are not an exact alias: the cells the import flags. */
-    private val flagged = rows.flatMap { row -> ROLES.indices.map { ROLES[it] to row[4 + it] } }.filter { normalize(it.second) !in aliasOwner }
+    private val flagged = rows.flatMap { row -> ROLES.indices.map { ROLES[it] to row[4 + it] } }
+        .filter { normalize(it.second) !in aliasOwner }
 
     @Test
     fun committedSheetIsWhatSampleWrites() {
@@ -102,7 +104,8 @@ class SampleSheetTest {
         val fixedChampion = FIX_CELLS.associate { it.text to it.championId }
         val team = snapshot.teams.single { it.team.slug == SAMPLE_TEAM }
         rows.forEach { row ->
-            val ids = ROLES.indices.map { fixedChampion[row[4 + it]] ?: assertNotNull(aliasOwner[normalize(row[4 + it])]) }
+            val ids =
+                ROLES.indices.map { fixedChampion[row[4 + it]] ?: assertNotNull(aliasOwner[normalize(row[4 + it])]) }
             assertEquals(5, ids.toSet().size, "5 distinct champions: $row")
             if ("Naut/Rell" in row) assertFalse("Rell" in ids, "Rell elsewhere in the Naut/Rell row: $row")
             ROLES.forEachIndexed { index, role ->

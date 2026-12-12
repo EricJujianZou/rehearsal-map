@@ -25,7 +25,8 @@ const val SINCE = "2026-01-01"
 const val PAGE_SIZE = 500
 const val ICON_DIR = "public/champions"
 
-private const val GAME_FIELDS = "GameId,MatchId,Tournament,Team1,Team2,Winner,DateTime_UTC,N_GameInMatch,Patch,Team1Bans,Team2Bans"
+private const val GAME_FIELDS =
+    "GameId,MatchId,Tournament,Team1,Team2,Winner,DateTime_UTC,N_GameInMatch,Patch,Team1Bans,Team2Bans"
 private const val PLAYER_FIELDS = "GameId,Link,Team,Role,Champion,PlayerWin"
 
 /** Cargo string literal: single quotes, with any quote or backslash escaped. */
@@ -59,10 +60,11 @@ class Fetch(
             where = "(Team1=${quote(FOCUS_TEAM)} OR Team2=${quote(FOCUS_TEAM)}) AND DateTime_UTC>=${quote(SINCE)}",
             orderBy = "ScoreboardGames.GameId",
         )
-        val teams = (q1.bodies.flatMap { cargoRows(it) }.map(::rawGame).flatMap { listOf(it.team1, it.team2) } + FOCUS_TEAM)
-            .filter { it.isNotBlank() }
-            .distinct()
-            .sorted()
+        val teams =
+            (q1.bodies.flatMap { cargoRows(it) }.map(::rawGame).flatMap { listOf(it.team1, it.team2) } + FOCUS_TEAM)
+                .filter { it.isNotBlank() }
+                .distinct()
+                .sorted()
         log("  snapshot teams (${teams.size}): ${teams.joinToString(", ")}")
         val teamList = teams.joinToString(",") { quote(it) }
 
@@ -114,7 +116,14 @@ class Fetch(
 
     private class Paged(val record: QueryRecord, val bodies: List<String>)
 
-    private fun pagedQuery(name: String, prefix: String, tables: String, fields: String, where: String, orderBy: String): Paged {
+    private fun pagedQuery(
+        name: String,
+        prefix: String,
+        tables: String,
+        fields: String,
+        where: String,
+        orderBy: String
+    ): Paged {
         val bodies = mutableListOf<String>()
         val files = mutableListOf<String>()
         var rows = 0

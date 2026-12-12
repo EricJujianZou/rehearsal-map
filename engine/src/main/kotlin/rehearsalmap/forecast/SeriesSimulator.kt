@@ -152,7 +152,14 @@ class SeriesSimulator(private val championCount: Int, private val a: DraftModel,
 fun thousandths(count: Int, simulations: Int): Int = ((2_000L * count + simulations) / (2L * simulations)).toInt()
 
 /** Turns simulator counts into the stored forecast: p rounded to 3 decimals, kept when at least 0.02. */
-fun toForecast(team: String, opponent: String, seed: Long, simulations: Int, counts: IntArray, championIds: List<String>): SnapshotForecast {
+fun toForecast(
+    team: String,
+    opponent: String,
+    seed: Long,
+    simulations: Int,
+    counts: IntArray,
+    championIds: List<String>
+): SnapshotForecast {
     val championCount = championIds.size
     val roles = ROLES.mapIndexed { role, roleName ->
         ForecastRole(
@@ -163,7 +170,9 @@ fun toForecast(team: String, opponent: String, seed: Long, simulations: Int, cou
                     .map { it to counts[base + it] }
                     .filter { thousandths(it.second, simulations) >= MIN_THOUSANDTHS }
                     .sortedWith(compareByDescending<Pair<Int, Int>> { it.second }.thenBy { championIds[it.first] })
-                ForecastGame(game + 1, kept.map { ForecastChampion(championIds[it.first], thousandths(it.second, simulations) / 1000.0) })
+                ForecastGame(
+                    game + 1,
+                    kept.map { ForecastChampion(championIds[it.first], thousandths(it.second, simulations) / 1000.0) })
             },
         )
     }

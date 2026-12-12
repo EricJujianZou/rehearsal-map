@@ -31,7 +31,8 @@ data class Game(
 /** Time order, then GameId, so every sort of games is stable. */
 val GAME_ORDER: Comparator<Game> = compareBy<Game>({ it.dateTime }, { it.gameId })
 
-private val ROLE_NAMES = mapOf("top" to "top", "jungle" to "jungle", "mid" to "mid", "bot" to "bot", "adc" to "bot", "support" to "support")
+private val ROLE_NAMES =
+    mapOf("top" to "top", "jungle" to "jungle", "mid" to "mid", "bot" to "bot", "adc" to "bot", "support" to "support")
 
 fun roleOf(leaguepediaRole: String): String? = ROLE_NAMES[leaguepediaRole.trim().lowercase()]
 
@@ -79,11 +80,13 @@ fun buildGames(rawGames: List<RawGame>, rawPlayers: List<RawPlayer>, championId:
             val byRole = teamRows.groupBy { roleOf(it.role) }
             if (teamRows.size != 5 || ROLES.any { byRole[it]?.size != 1 }) return@mapIndexed null
             val won = teamRows.first().playerWin.equals("Yes", ignoreCase = true) ||
-                (teamRows.first().playerWin.isBlank() && raw.winner.trim() == "${index + 1}")
+                    (teamRows.first().playerWin.isBlank() && raw.winner.trim() == "${index + 1}")
             TeamSide(
                 team = team,
                 bans = bans[index].map(championId),
-                picks = ROLES.associateWith { role -> byRole.getValue(role).single().let { Pick(it.link, championId(it.champion)) } },
+                picks = ROLES.associateWith { role ->
+                    byRole.getValue(role).single().let { Pick(it.link, championId(it.champion)) }
+                },
                 win = won,
             )
         }

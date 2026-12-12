@@ -43,7 +43,8 @@ fun banTables(team: TeamGames, championIndex: Map<String, Int>): List<WeightTabl
     val withNumber = team.games.filter { it.gameNumber == number }
     val games = if (withNumber.size < MIN_GAMES_FOR_GAME_NUMBER_BANS) team.games else withNumber
     WeightTable.of(
-        games.flatMap { team.side(it).bans }.groupingBy { championIndex.getValue(it) }.eachCount().mapValues { it.value.toDouble() },
+        games.flatMap { team.side(it).bans }.groupingBy { championIndex.getValue(it) }.eachCount()
+            .mapValues { it.value.toDouble() },
     )
 }
 
@@ -75,7 +76,10 @@ fun rawChampionNames(raw: RawData): Set<String> =
 
 /** Patch with the highest (major, minor), compared as numbers. */
 fun latestPatch(patches: Collection<String>): String = patches.filter { it.isNotBlank() }.maxWithOrNull(
-    compareBy<String>({ it.substringBefore('.').toIntOrNull() ?: 0 }, { it.substringAfter('.', "").toIntOrNull() ?: 0 }, { it }),
+    compareBy<String>(
+        { it.substringBefore('.').toIntOrNull() ?: 0 },
+        { it.substringAfter('.', "").toIntOrNull() ?: 0 },
+        { it }),
 ) ?: ""
 
 /** `build` (ARCH.md Engine commands 2): deterministic, offline, from data/pro/raw only. */
@@ -91,7 +95,8 @@ fun buildOutputs(raw: RawData, hand: List<HandAlias>, log: (String) -> Unit = { 
     log("Games: ${raw.games.distinctBy { it.gameId }.size} fetched, ${games.size} kept")
     gameSet.dropped.forEach { (reason, count) -> log("  dropped $count: $reason") }
 
-    val teamPages = (raw.cloud9Games.flatMap { listOf(it.team1, it.team2) } + FOCUS_TEAM).filter { it.isNotBlank() }.distinct()
+    val teamPages =
+        (raw.cloud9Games.flatMap { listOf(it.team1, it.team2) } + FOCUS_TEAM).filter { it.isNotBlank() }.distinct()
     val (teamsWithGames, teamsWithout) = teamPages.map { TeamGames(it, games) }.partition { it.games.isNotEmpty() }
     teamsWithout.forEach { log("  team ${it.page} has no kept games, left out") }
     val teams = teamsWithGames.sortedBy { it.ref.slug }
@@ -99,7 +104,12 @@ fun buildOutputs(raw: RawData, hand: List<HandAlias>, log: (String) -> Unit = { 
     log("Teams: ${teams.size}")
 
     val shares = roleShares(games, championIndex)
-    val models = teams.indices.map { i -> DraftModel(banTables(teams[i], championIndex), pickTables(snapshotTeams[i], shares, championIndex)) }
+    val models = teams.indices.map { i ->
+        DraftModel(
+            banTables(teams[i], championIndex),
+            pickTables(snapshotTeams[i], shares, championIndex)
+        )
+    }
     val pairs = teams.indices.flatMap { a -> teams.indices.map { b -> a to b } }
         .filter { (a, b) -> a != b && teams[a].games.size >= MIN_TEAM_GAMES && teams[b].games.size >= MIN_OPPONENT_GAMES }
     val started = System.nanoTime()
