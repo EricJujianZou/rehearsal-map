@@ -15,9 +15,9 @@ fun displayName(page: String): String = page.replace(Regex("\\s*\\([^)]*\\)"), "
 fun slugOf(page: String): String = displayName(page).lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
 
 /** A snapshot team with its kept games in time order. */
-class TeamGames(val page: String, games: List<Game>) {
+class TeamGames(val page: String, allGames: List<Game>) {
     val ref = TeamRef(slugOf(page), displayName(page))
-    val games: List<Game> = games.filter { it.side(page) != null }.sortedWith(GAME_ORDER)
+    val games: List<Game> = allGames.filter { it.side(page) != null }.sortedWith(GAME_ORDER)
     val series: Int get() = games.map { it.matchId }.distinct().size
 
     fun side(game: Game): TeamSide = game.side(page)!!

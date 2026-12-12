@@ -27,6 +27,16 @@ const val POOL_DEPTH = 6
 /** Cells that use a nickname from engine/aliases.txt, at least. */
 const val MIN_NICKNAME_CELLS = 6
 
+/** Share of the cells with a nickname available that use it. */
+const val NICKNAME_SHARE = 0.3
+
+/** How a person types a nickname: "J4", "TF" and "WW" in capitals, truncations such as "Ez" or "Naut" capitalized. */
+fun nicknameText(alias: String, championName: String): String {
+    val words = championName.split(Regex("\\s+")).map(::normalize)
+    val abbreviation = alias.length <= 2 && words.none { it.startsWith(alias) }
+    return if (abbreviation) alias.uppercase() else alias.replaceFirstChar { it.uppercase() }
+}
+
 val SAMPLE_START: LocalDate = LocalDate.of(2026, 12, 14)
 
 /** A cell the import must flag, the champion the demo fixes it to, and champions the row must not hold elsewhere. */
@@ -143,16 +153,16 @@ fun sampleSheet(snapshot: Snapshot, champions: ChampionsFile, hand: List<HandAli
         rows[index].cells[role] = fix.text
     }
 
-    // Nicknames: about half of the cells whose champion has one, and at least MIN_NICKNAME_CELLS.
+    // Nicknames: about a third of the cells whose champion has one, and at least MIN_NICKNAME_CELLS.
     val eligible = rows.indices.flatMap { i -> ROLES.indices.map { i to it } }
         .filter { (i, role) -> rows[i].cells[role] == byId[rows[i].champions[role]]?.name && rows[i].champions[role] in nicknames }
     check(eligible.size >= MIN_NICKNAME_CELLS) { "only ${eligible.size} cells have a nickname in aliases.txt" }
-    val chosen = eligible.filter { rng.nextBoolean() }.toMutableList()
+    val chosen = eligible.filter { rng.nextDouble() < NICKNAME_SHARE }.toMutableList()
     eligible.filter { it !in chosen }.take((MIN_NICKNAME_CELLS - chosen.size).coerceAtLeast(0)).forEach { chosen += it }
     chosen.forEach { (i, role) ->
         val options = nicknames.getValue(rows[i].champions[role])
         val alias = options[rng.nextInt(options.size)]
-        rows[i].cells[role] = if (alias.length <= 3) alias.uppercase() else alias.replaceFirstChar { it.uppercase() }
+        rows[i].cells[role] = nicknameText(alias, byId.getValue(rows[i].champions[role]).name)
     }
 
     val lines = mutableListOf(SAMPLE_HEADER)
