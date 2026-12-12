@@ -1,0 +1,43 @@
+{
+  "workspace": {
+    "id": "w_7k2m9q4xa1bz",
+    "team": {
+      "slug": "cloud9",
+      "name": "Cloud9"
+    },
+    "players": [
+      {
+        "role": "top",
+        "name": "Thanatos",
+        "games": 104
+      },
+      {
+        "role": "jungle",
+        "name": "Blaber",
+        "games": 107
+      },
+      {
+        "role": "mid",
+        "name": "Loki",
+        "games": 107
+      },
+      {
+        "role": "bot",
+        "name": "Tactical",
+        "games": 107
+      },
+      {
+        "role": "support",
+        "name": "Vulcan",
+        "games": 107
+      }
+    ],
+    "scrimGames": 2,
+    "unresolvedCells": 0,
+    "lastOpponent": null,
+    "latestPlanId": null,
+    "createdAt": "2027-01-06T17:02:11Z"
+  },
+  "saved": 2,
+  "unresolvedCells": 0
+}

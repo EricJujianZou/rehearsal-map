@@ -1,0 +1,24 @@
+{
+  "ddragonVersion": "16.24.1",
+  "champions": [
+    {
+      "id": "JarvanIV",
+      "name": "Jarvan IV",
+      "icon": "/champions/JarvanIV.png",
+      "aliases": [
+        "jarvaniv",
+        "jarvan",
+        "j4"
+      ]
+    },
+    {
+      "id": "TwistedFate",
+      "name": "Twisted Fate",
+      "icon": "/champions/TwistedFate.png",
+      "aliases": [
+        "twistedfate",
+        "tf"
+      ]
+    }
+  ]
+}

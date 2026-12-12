@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# Next.js build output
+/.next/
+/out/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# env files: keys stay on the devbox; .env.example is committed
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# runtime database
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Playwright demo story test
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+e2e/results.json
+
+# Kotlin engine (Gradle)
+engine/.gradle/
+engine/build/
+engine/.kotlin/
+
+# IntelliJ IDEA: project files in .idea/ are committed, per-user state is not
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/tasks.xml
+out/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

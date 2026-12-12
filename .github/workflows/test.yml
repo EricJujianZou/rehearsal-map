@@ -1,0 +1,48 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IDEA_VERSION: "2026.3.1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Full JDK 21: the Kotlin engine builds with it and IntelliJ IDEA imports the Gradle project with it.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: engine/*.gradle.kts
+
+      # IntelliJ IDEA open-source build (no account) for the inspection and format steps in test.sh.
+      - name: Cache IntelliJ IDEA
+        id: idea-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/idea
+          key: idea-oss-${{ env.IDEA_VERSION }}-linux-x64
+
+      - name: Download IntelliJ IDEA
+        if: steps.idea-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/idea
+          curl -fsSL "https://github.com/JetBrains/intellij-community/releases/download/idea/${IDEA_VERSION}/idea-${IDEA_VERSION}.tar.gz" \
+            | tar -xz -C ~/idea --strip-components=1
+
+      - run: echo "IDEA_HOME=$HOME/idea" >> "$GITHUB_ENV"
+
+      # Unit tests, engine tests, IntelliJ IDEA inspection and format check, API smoke.
+      # The e2e/ demo story test is not run here: it needs the deployed product.
+      - run: ./test.sh
