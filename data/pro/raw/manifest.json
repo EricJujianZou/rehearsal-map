@@ -1,0 +1,77 @@
+{
+  "fetchedAt": "2026-12-12T23:51:06Z",
+  "api": "https://lol.fandom.com/api.php",
+  "userAgent": "rehearsal-map-engine/1.0 (hackathon project)",
+  "focusTeam": "Cloud9",
+  "since": "2026-01-01",
+  "ddragonVersion": "16.24.1",
+  "teams": [
+    "Cloud9",
+    "Dignitas",
+    "Disguised",
+    "FURIA",
+    "FlyQuest",
+    "Karmine Corp",
+    "LYON (2024 American Team)",
+    "RED Canids",
+    "Sentinels",
+    "Shopify Rebellion",
+    "Team Liquid"
+  ],
+  "queries": [
+    {
+      "name": "Query 1: Cloud9 games",
+      "tables": "ScoreboardGames",
+      "fields": "GameId,MatchId,Tournament,Team1,Team2,Winner,DateTime_UTC,N_GameInMatch,Patch,Team1Bans,Team2Bans",
+      "where": "(Team1='Cloud9' OR Team2='Cloud9') AND DateTime_UTC>='2026-01-01'",
+      "orderBy": "ScoreboardGames.GameId",
+      "files": [
+        "cloud9-games-1.json"
+      ],
+      "rows": 107
+    },
+    {
+      "name": "Query 2: games of every snapshot team",
+      "tables": "ScoreboardGames",
+      "fields": "GameId,MatchId,Tournament,Team1,Team2,Winner,DateTime_UTC,N_GameInMatch,Patch,Team1Bans,Team2Bans",
+      "where": "(Team1 IN ('Cloud9','Dignitas','Disguised','FURIA','FlyQuest','Karmine Corp','LYON (2024 American Team)','RED Canids','Sentinels','Shopify Rebellion','Team Liquid') OR Team2 IN ('Cloud9','Dignitas','Disguised','FURIA','FlyQuest','Karmine Corp','LYON (2024 American Team)','RED Canids','Sentinels','Shopify Rebellion','Team Liquid')) AND DateTime_UTC>='2026-01-01'",
+      "orderBy": "ScoreboardGames.GameId",
+      "files": [
+        "scoreboard-games-1.json",
+        "scoreboard-games-2.json"
+      ],
+      "rows": 737
+    },
+    {
+      "name": "Query 3: player rows of the same games",
+      "tables": "ScoreboardPlayers",
+      "fields": "GameId,Link,Team,Role,Champion,PlayerWin",
+      "where": "(Team IN ('Cloud9','Dignitas','Disguised','FURIA','FlyQuest','Karmine Corp','LYON (2024 American Team)','RED Canids','Sentinels','Shopify Rebellion','Team Liquid') OR TeamVs IN ('Cloud9','Dignitas','Disguised','FURIA','FlyQuest','Karmine Corp','LYON (2024 American Team)','RED Canids','Sentinels','Shopify Rebellion','Team Liquid')) AND DateTime_UTC>='2026-01-01'",
+      "orderBy": "ScoreboardPlayers.UniqueLine",
+      "files": [
+        "scoreboard-players-1.json",
+        "scoreboard-players-2.json",
+        "scoreboard-players-3.json",
+        "scoreboard-players-4.json",
+        "scoreboard-players-5.json",
+        "scoreboard-players-6.json",
+        "scoreboard-players-7.json",
+        "scoreboard-players-8.json",
+        "scoreboard-players-9.json",
+        "scoreboard-players-10.json",
+        "scoreboard-players-11.json",
+        "scoreboard-players-12.json",
+        "scoreboard-players-13.json",
+        "scoreboard-players-14.json",
+        "scoreboard-players-15.json"
+      ],
+      "rows": 7370
+    }
+  ],
+  "ddragon": {
+    "version": "16.24.1",
+    "championFile": "ddragon-champion.json",
+    "champions": 173,
+    "icons": 173
+  }
+}

@@ -1,10 +1,13 @@
 package rehearsalmap
 
+import rehearsalmap.build.runBuild
+import rehearsalmap.leaguepedia.Fetch
+import rehearsalmap.sample.writeSampleSheet
 import java.io.File
 import kotlin.system.exitProcess
 
-// Entry point written by the scaffolder. The backend builder replaces the command bodies
-// with the real fetch, build and sample code (ARCH.md Repo layout, engine/).
+// Engine entry point (ARCH.md Engine commands): fetch, build, build --check, sample.
+// Run from the repo root: ./engine/gradlew -p engine run --args="<command>"
 
 val COMMANDS = listOf("fetch", "build", "sample")
 
@@ -22,6 +25,9 @@ fun main(args: Array<String>) {
         System.err.println("build --check: $SNAPSHOT_PATH does not exist yet")
         exitProcess(1)
     }
-    System.err.println("engine $command: not built yet")
-    exitProcess(3)
+    when (command) {
+        "fetch" -> Fetch().run()
+        "build" -> exitProcess(runBuild(check = "--check" in args))
+        "sample" -> writeSampleSheet()
+    }
 }
