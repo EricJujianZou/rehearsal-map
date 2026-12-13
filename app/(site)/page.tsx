@@ -1,7 +1,5 @@
-export default function Home() {
-  return (
-    <main>
-      <h1>Rehearsal Map</h1>
-    </main>
-  );
+import { ImportScreen } from "@/components/import/ImportScreen";
+
+export default function ImportPage() {
+  return <ImportScreen />;
 }
