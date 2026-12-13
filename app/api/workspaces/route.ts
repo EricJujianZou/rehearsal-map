@@ -1,55 +1,28 @@
-// Stub written by the scaffolder from the ARCH.md example for POST /api/workspaces.
-// The backend builder replaces it. The x-stub header tells the API smoke test to skip.
+// POST /api/workspaces: create a per-visitor workspace and hand back the sample scrim sheet.
 import type { CreateWorkspaceResponse } from "@/lib/types";
+import { HttpError, badRequest, handle, json, readJsonObject } from "@/lib/server/http";
+import { allowCreation, clientAddress, recordCreation } from "@/lib/server/rate-limit";
+import { getSampleSheet, hasForecasts } from "@/lib/server/snapshot";
+import { DEFAULT_TEAM_SLUG, createWorkspace, toWorkspace } from "@/lib/server/workspaces";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const example: CreateWorkspaceResponse = {
-    "workspace": {
-      "id": "w_7k2m9q4xa1bz",
-      "team": {
-        "slug": "cloud9",
-        "name": "Cloud9"
-      },
-      "players": [
-        {
-          "role": "top",
-          "name": "Thanatos",
-          "games": 104
-        },
-        {
-          "role": "jungle",
-          "name": "Blaber",
-          "games": 107
-        },
-        {
-          "role": "mid",
-          "name": "Loki",
-          "games": 107
-        },
-        {
-          "role": "bot",
-          "name": "Tactical",
-          "games": 107
-        },
-        {
-          "role": "support",
-          "name": "Vulcan",
-          "games": 107
-        }
-      ],
-      "scrimGames": 0,
-      "unresolvedCells": 0,
-      "lastOpponent": null,
-      "latestPlanId": null,
-      "createdAt": "2027-01-06T17:02:11Z"
-    },
-    "sampleSheet": {
-      "name": "sample-scrims.tsv",
-      "text": "Date\tPartner\tSide\tResult\tTop\tJungle\tMid\tADC\tSupport\tNotes\n12/14\tFlyQuest\tBlue\tW\tRumble\tJ4\tAzir\tVarus\tRell\tgood early\n12/14\tFlyQuest\tRed\tL\tKsante\tSejuanni\tTF\tMF\tNaut/Rell\tlost baron fight"
+export function POST(req: Request) {
+  return handle(async () => {
+    const client = clientAddress(req);
+    if (!allowCreation(client)) {
+      throw new HttpError(429, "rate_limited", "Too many workspaces from this address in the last hour");
     }
-  };
+    const body = await readJsonObject(req, { allowEmpty: true });
+    const teamSlug = body.teamSlug ?? DEFAULT_TEAM_SLUG;
+    if (typeof teamSlug !== "string") throw badRequest("teamSlug must be a string");
+    if (!hasForecasts(teamSlug)) throw badRequest(`${teamSlug} is not a snapshot team with forecasts`);
 
-export function POST() {
-  return Response.json(example, { status: 201, headers: { "x-stub": "1" } });
+    const sampleSheet = getSampleSheet();
+    const row = createWorkspace(teamSlug);
+    recordCreation(client);
+    const out: CreateWorkspaceResponse = { workspace: toWorkspace(row.id), sampleSheet };
+    return json(out, 201);
+  });
 }
