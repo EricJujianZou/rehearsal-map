@@ -1801,8 +1801,9 @@ summary span {
   .opp-row__stats {
     grid-column: 1 / 3;
     grid-row: 2;
+    grid-template-columns: repeat(3, max-content);
     padding-left: var(--space-3);
-    gap: var(--space-3);
+    gap: var(--space-4);
   }
 
   .board-head__title,
@@ -1819,7 +1820,19 @@ summary span {
   }
 
   .stat-row {
+    position: relative;
     gap: var(--space-4) var(--space-5);
+  }
+
+  /* On phones the tournaments list hangs under the whole stat row, so it never runs off the right edge. */
+  .tournaments {
+    position: static;
+  }
+
+  .tournaments__list {
+    right: 0;
+    width: auto;
+    max-width: none;
   }
 
   .game-tabs {
