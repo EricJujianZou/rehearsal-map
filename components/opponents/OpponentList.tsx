@@ -30,10 +30,22 @@ export function OpponentList({ opponents, teamName }: Props) {
   if (opponents === null) {
     return (
       <ul className="opp-list" aria-label="Opponents" aria-busy="true">
+        {/* Same boxes as a real row (name line, then three number-over-label stats), so a row
+            keeps its height when the list arrives, on phones too where the stats wrap below. */}
         {Array.from({ length: SKELETON_ROWS }, (_, i) => (
-          <li key={i} className="opp-row opp-row--skeleton">
-            <span className="opp-row__name">
+          <li key={i} className="opp-row opp-row--skeleton" aria-hidden="true">
+            <span className="opp-row__name display-2">
               <span className="opp-skeleton" />
+            </span>
+            <span className="opp-row__stats">
+              {["series", "games", "last played"].map((label) => (
+                <span key={label} className="stat">
+                  <span className="stat__num">
+                    <span className="stat__skel" />
+                  </span>
+                  <span className="stat__label small">{label}</span>
+                </span>
+              ))}
             </span>
           </li>
         ))}

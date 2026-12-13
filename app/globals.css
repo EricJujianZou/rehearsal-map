@@ -291,8 +291,11 @@ summary span {
   padding-inline: var(--gutter);
 }
 
+/* At least one screen tall, so the footer starts below the first screen and does not jump
+   down in view when a list or table fills in. */
 .main {
   flex: 1;
+  min-height: 100vh;
   padding-top: var(--space-6);
 }
 
@@ -391,6 +394,7 @@ summary span {
 }
 
 .toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -918,8 +922,11 @@ summary span {
   border-top: 1px solid var(--line);
 }
 
+/* Fixed layout: the header row sets the column widths, so the columns do not move when the rows
+   arrive. Role columns share what the first five leave. */
 .preview {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: var(--text-cell);
   line-height: 1.35;
@@ -934,6 +941,16 @@ summary span {
   text-align: left;
   vertical-align: middle;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview thead .preview__wide {
+  width: 7%;
+}
+
+.preview thead .preview__partner {
+  width: 15%;
 }
 
 .preview thead th {
@@ -1132,11 +1149,17 @@ summary span {
   background: none;
 }
 
+/* Inline blocks one em tall sit inside the text line, so the row keeps the real line height. */
 .opp-skeleton {
-  display: block;
+  display: inline-block;
   width: 40%;
-  height: 2.5rem;
+  height: 1em;
+  vertical-align: top;
   background: var(--line);
+}
+
+.opp-row--skeleton .stat__skel {
+  width: 4ch;
 }
 
 .opp-row__arrow {
@@ -1201,11 +1224,12 @@ summary span {
   line-height: 1.35;
 }
 
-/* Placeholder number before the data arrives: a static --line bar, one number line tall in total. */
+/* Placeholder number before the data arrives: a static --line bar inside the number's text line,
+   so the line keeps its real height. */
 .stat__skel {
-  display: block;
+  display: inline-block;
   height: 1em;
-  margin-block: 0.175em;
+  vertical-align: middle;
   background: var(--line);
 }
 
@@ -1273,9 +1297,19 @@ summary span {
   display: contents;
 }
 
+/* Placeholders while the board loads: a 32px tile square and the player line. */
 .board__skeleton {
   display: block;
+  width: 32px;
   height: 32px;
+  background: var(--line);
+}
+
+.board__skeleton-name {
+  display: inline-block;
+  width: 8ch;
+  height: 1em;
+  vertical-align: middle;
   background: var(--line);
 }
 
@@ -1726,7 +1760,7 @@ summary span {
   gap: var(--space-5);
   min-height: 100%;
   padding: var(--space-4);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
   background: var(--raised);
   animation: detail-in var(--dur-panel) var(--ease);
 }
@@ -1840,6 +1874,20 @@ summary span {
     display: grid;
     gap: 2px;
     padding-block: var(--space-1);
+  }
+
+  .preview__rowmeta > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Five 132px role columns after a 160px line column, the widths the filled table had. */
+  .preview {
+    min-width: 820px;
+  }
+
+  .preview thead .preview__n {
+    width: 160px;
   }
 
   .preview tbody th {
