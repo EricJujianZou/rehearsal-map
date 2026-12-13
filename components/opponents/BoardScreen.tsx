@@ -27,6 +27,34 @@ function Stat({ num, label }: { num: string | number; label: string }) {
   );
 }
 
+/**
+ * The stat row before the tendencies arrive: the real labels under static --line bars that are
+ * one number line tall, so the board below does not move when the numbers come in. Bar widths
+ * follow the values they stand for ("6", "41", "Jan 17 2026").
+ */
+const STAT_SKELETON: { label: string; width: string }[] = [
+  { label: "series", width: "2ch" },
+  { label: "games", width: "3ch" },
+  { label: "first game", width: "11ch" },
+  { label: "last game", width: "11ch" },
+  { label: "tournaments", width: "2ch" },
+];
+
+function StatRowSkeleton() {
+  return (
+    <div className="stat-row" role="group" aria-label="Sample" aria-busy="true">
+      {STAT_SKELETON.map((s) => (
+        <span key={s.label} className="stat" aria-hidden="true">
+          <span className="stat__num">
+            <span className="stat__skel" style={{ width: s.width }} />
+          </span>
+          <span className="stat__label small">{s.label}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function Tournaments({ names }: { names: string[] }) {
   const ref = useRef<HTMLDetailsElement>(null);
 
@@ -116,14 +144,16 @@ export function BoardScreen({ slug }: { slug: string }) {
       </header>
 
       {data ? (
-        <div className="stat-row" role="group" aria-label="Sample">
+        <div className="stat-row" role="group" aria-label="Sample" aria-busy="false">
           <Stat num={data.series} label="series" />
           <Stat num={data.games} label="games" />
           <Stat num={dateWithYear(data.firstGame)} label="first game" />
           <Stat num={dateWithYear(data.lastGame)} label="last game" />
           {data.tournaments.length > 0 ? <Tournaments names={data.tournaments} /> : null}
         </div>
-      ) : null}
+      ) : error ? null : (
+        <StatRowSkeleton />
+      )}
 
       {error ? (
         <p className="error-line" role="alert">

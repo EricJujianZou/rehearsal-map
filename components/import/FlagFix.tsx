@@ -27,6 +27,35 @@ interface Props {
   onSearch: (item: FixItem) => void;
 }
 
+/** The sample sheet has 3 marked cells (PRODUCT.md demo story), so 3 rows hold their place. */
+export const FIX_SKELETON_ROWS = 3;
+
+/**
+ * Static rows in --line that hold the fix list's place until the first preview returns, so the
+ * paste box, Save and the table do not move when the list arrives. Same row box as a real row.
+ */
+export function FixListSkeleton({ rows = FIX_SKELETON_ROWS }: { rows?: number }) {
+  return (
+    <div className="fix-list fix-list--skeleton" aria-hidden="true">
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="fix-row">
+          <span className="fix-row__where">
+            <span className="fix-row__n" />
+            <span className="skel skel--role" />
+            <span className="skel skel--raw" />
+            <span className="skel skel--arrow" />
+          </span>
+          <span className="fix-row__choices">
+            <span className="skel skel--suggestion" />
+            <span className="skel skel--suggestion" />
+            <span className="skel skel--icon-btn" />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function FixList({ items, champions, onChoose, onSearch }: Props) {
   if (items.length === 0) return null;
   return (
@@ -57,17 +86,19 @@ export function FixList({ items, champions, onChoose, onSearch }: Props) {
             <span className="fix-row__choices">
               {choices.map((id) => {
                 const pressed = item.chosen === id;
+                // The name comes from the content, not aria-label, so it starts with the visible
+                // champion name (WCAG 2.5.3). The tile is aria-hidden; the row goes in hidden text.
                 return (
                   <button
                     key={id}
                     type="button"
                     className="suggestion"
                     aria-pressed={pressed}
-                    aria-label={`${championName(id, champions)} for ${where}`}
                     onClick={() => onChoose(item, pressed ? null : id)}
                   >
                     <ChampionTile championId={id} champions={champions} size={28} />
-                    <span>{championName(id, champions)}</span>
+                    <span>{championName(id, champions)}</span>{" "}
+                    <span className="sr-only">for {where}</span>
                   </button>
                 );
               })}

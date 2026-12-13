@@ -48,36 +48,33 @@ export function OpponentList({ opponents, teamName }: Props) {
   return (
     <ul className="opp-list" aria-label="Opponents" aria-busy="false">
       {opponents.map((o) => {
-        const nameId = `opp-${o.team.slug}-name`;
         const statsId = `opp-${o.team.slug}-stats`;
+        // The link holds only the team name, so its accessible name equals its visible text
+        // (WCAG 2.5.3). Its ::after covers the whole row, so the row still opens the board.
         return (
-          <li key={o.team.slug}>
+          <li key={o.team.slug} className="opp-row" data-opponent={o.team.slug}>
             <Link
               href={`/opponents/${o.team.slug}`}
-              className="opp-row"
-              data-opponent={o.team.slug}
-              aria-labelledby={nameId}
+              className="opp-row__name opp-row__link display-2"
               aria-describedby={statsId}
             >
-              <span id={nameId} className="opp-row__name display-2">
-                {o.team.name}
-              </span>
-              <span id={statsId} className="opp-row__stats">
-                <span className="stat">
-                  <span className="stat__num">{o.seriesVsUs}</span>
-                  <span className="stat__label small">series vs {teamName}</span>
-                </span>
-                <span className="stat">
-                  <span className="stat__num">{o.games}</span>
-                  <span className="stat__label small">games</span>
-                </span>
-                <span className="stat">
-                  <span className="stat__num">{dateWithYear(o.lastPlayed)}</span>
-                  <span className="stat__label small">last played</span>
-                </span>
-              </span>
-              <ArrowRight className="opp-row__arrow" size={24} strokeWidth={1.5} aria-hidden="true" />
+              {o.team.name}
             </Link>
+            <span id={statsId} className="opp-row__stats">
+              <span className="stat">
+                <span className="stat__num">{o.seriesVsUs}</span>
+                <span className="stat__label small">series vs {teamName}</span>
+              </span>
+              <span className="stat">
+                <span className="stat__num">{o.games}</span>
+                <span className="stat__label small">games</span>
+              </span>
+              <span className="stat">
+                <span className="stat__num">{dateWithYear(o.lastPlayed)}</span>
+                <span className="stat__label small">last played</span>
+              </span>
+            </span>
+            <ArrowRight className="opp-row__arrow" size={24} strokeWidth={1.5} aria-hidden="true" />
           </li>
         );
       })}

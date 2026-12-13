@@ -28,6 +28,10 @@ describe("Opponents screen", () => {
 
     const row = await screen.findByRole("link", { name: LIQUID.team.name });
     expect(row.getAttribute("href")).toBe(`/opponents/${SLUG}`);
+    // The link's visible text is its accessible name (WCAG 2.5.3); the stats sit beside it.
+    expect(row.textContent).toBe(LIQUID.team.name);
+    expect(row.hasAttribute("aria-label") || row.hasAttribute("aria-labelledby")).toBe(false);
+    expect(row.closest("li")?.className).toContain("opp-row");
     expect(row.getAttribute("aria-describedby")).toBeTruthy();
     const stats = document.getElementById(row.getAttribute("aria-describedby") as string);
     expect(stats?.textContent).toContain(`${LIQUID.seriesVsUs}series vs ${fixtures.opponents.team.name}`);
@@ -122,7 +126,10 @@ describe("Opponent board screen", () => {
     const user = userEvent.setup();
     render(<BoardScreen slug={SLUG} />);
 
-    const details = (await screen.findByText("tournaments")).closest("details") as HTMLDetailsElement;
+    // The skeleton stat row shows the same labels before the data, so wait for the real row.
+    await waitFor(() => expect(screen.getByRole("group", { name: "Sample" }).getAttribute("aria-busy")).toBe("false"));
+    const sample = screen.getByRole("group", { name: "Sample" });
+    const details = within(sample).getByText("tournaments").closest("details") as HTMLDetailsElement;
     expect(details.open).toBe(false);
     await user.click(details.querySelector("summary") as HTMLElement);
     expect(details.open).toBe(true);
@@ -163,8 +170,16 @@ describe("Opponent board screen", () => {
 
     await waitFor(() => expect(currentLoadingLabel()).toBe("Loading Nobody"), { timeout: 2000 });
     expect(screen.getByRole("table").getAttribute("aria-busy")).toBe("true");
+    // The stat row holds its place with placeholder bars under the real labels, so the board
+    // does not move when the numbers arrive.
+    const sample = screen.getByRole("group", { name: "Sample" });
+    expect(sample.getAttribute("aria-busy")).toBe("true");
+    expect(sample.querySelectorAll(".stat__skel")).toHaveLength(5);
+    expect(within(sample).getByText("first game")).toBeTruthy();
     release();
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("No team named nobody.");
+    // An error means no numbers are coming, so the placeholder row goes.
+    expect(screen.queryByRole("group", { name: "Sample" })).toBeNull();
   });
 });

@@ -812,6 +812,7 @@ summary span {
 }
 
 .suggestion {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -834,6 +835,40 @@ summary span {
 
 .suggestion:hover {
   border-color: var(--ink);
+}
+
+/* Fix list placeholder: static blocks in --line, sized like the parts of a real fix row. */
+.skel {
+  display: block;
+  flex-shrink: 0;
+  background: var(--line);
+}
+
+.skel--role {
+  width: 20px;
+  height: 20px;
+}
+
+.skel--raw {
+  width: 96px;
+  height: 13px;
+}
+
+/* Holds the arrow icon's width only; nothing is drawn there. */
+.skel--arrow {
+  width: 18px;
+  height: 18px;
+  background: none;
+}
+
+.skel--suggestion {
+  width: 120px;
+  height: 36px;
+}
+
+.skel--icon-btn {
+  width: 36px;
+  height: 36px;
 }
 
 .suggestion[aria-pressed="true"] {
@@ -1043,6 +1078,7 @@ summary span {
 }
 
 .opp-row {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--space-5);
@@ -1051,7 +1087,6 @@ summary span {
   padding-block: var(--space-4);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
-  text-decoration: none;
   transition: background-color var(--dur-fast) var(--ease);
 }
 
@@ -1059,7 +1094,25 @@ summary span {
   background: var(--raised);
 }
 
-.opp-row:focus-visible {
+/* The link wraps only the team name; its ::after stretches over the row so the row is the target. */
+.opp-row__link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.opp-row__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.opp-row__link:focus-visible {
+  outline: none;
+}
+
+.opp-row__link:focus-visible::after {
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
@@ -1093,8 +1146,10 @@ summary span {
   color: var(--accent);
 }
 
+/* Number over label. align-content keeps the label under its number when the box is taller. */
 .stat {
   display: grid;
+  align-content: start;
   gap: 2px;
 }
 
@@ -1144,6 +1199,14 @@ summary span {
 .stat-row .stat__num {
   font-size: var(--text-cell);
   line-height: 1.35;
+}
+
+/* Placeholder number before the data arrives: a static --line bar, one number line tall in total. */
+.stat__skel {
+  display: block;
+  height: 1em;
+  margin-block: 0.175em;
+  background: var(--line);
 }
 
 .tournaments {
@@ -1659,6 +1722,7 @@ summary span {
   right: 0;
   z-index: 20;
   display: grid;
+  align-content: start;
   gap: var(--space-5);
   min-height: 100%;
   padding: var(--space-4);
@@ -1700,6 +1764,7 @@ summary span {
 .detail__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: var(--space-4);
 }
 
@@ -1711,11 +1776,13 @@ summary span {
 .detail__forecast {
   display: grid;
   grid-template-columns: repeat(var(--games, 5), minmax(0, 1fr));
+  align-items: start;
   border-top: 1px solid var(--line);
 }
 
 .detail__forecast > div {
   display: grid;
+  align-content: start;
   gap: 2px;
   padding-top: var(--space-2);
 }
