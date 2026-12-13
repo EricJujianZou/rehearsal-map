@@ -9,7 +9,7 @@ const val ALIASES_PATH = "engine/aliases.txt"
 /** Lower case, ASCII letters and digits only. The TypeScript import parser normalizes cells the same way. */
 fun normalize(text: String): String = text.lowercase().filter { it in 'a'..'z' || it in '0'..'9' }
 
-/** Id for a champion Data Dragon does not know: the name with every non-letter removed. */
+/** Id for a champion Data Dragon does not know: the name with only its letters kept. */
 fun fallbackId(name: String): String = name.filter { it.isLetter() }
 
 /** One `alias=ChampionId` line of engine/aliases.txt. */
