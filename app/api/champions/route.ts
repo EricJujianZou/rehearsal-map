@@ -1,34 +1,15 @@
-// Stub written by the scaffolder from the ARCH.md example for GET /api/champions.
-// The backend builder replaces it. The x-stub header tells the API smoke test to skip.
+// GET /api/champions: champion names, icons and aliases for tiles and the champion picker.
 import type { ChampionsResponse } from "@/lib/types";
+import { handle, json } from "@/lib/server/http";
+import { getChampionsFile } from "@/lib/server/snapshot";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const example: ChampionsResponse = {
-    "ddragonVersion": "16.24.1",
-    "champions": [
-      {
-        "id": "JarvanIV",
-        "name": "Jarvan IV",
-        "icon": "/champions/JarvanIV.png",
-        "aliases": [
-          "jarvaniv",
-          "jarvan",
-          "j4"
-        ]
-      },
-      {
-        "id": "TwistedFate",
-        "name": "Twisted Fate",
-        "icon": "/champions/TwistedFate.png",
-        "aliases": [
-          "twistedfate",
-          "tf"
-        ]
-      }
-    ]
-  };
-
 export function GET() {
-  return Response.json(example, { status: 200, headers: { "x-stub": "1" } });
+  return handle(() => {
+    const file = getChampionsFile();
+    const body: ChampionsResponse = { ddragonVersion: file.ddragonVersion, champions: file.champions };
+    return json(body, 200, { "Cache-Control": "public, max-age=86400" });
+  });
 }
