@@ -291,8 +291,11 @@ summary span {
   padding-inline: var(--gutter);
 }
 
+/* At least one screen tall, so the footer starts below the first screen and does not jump
+   down in view when a list or table fills in. */
 .main {
   flex: 1;
+  min-height: 100vh;
   padding-top: var(--space-6);
 }
 
@@ -391,6 +394,7 @@ summary span {
 }
 
 .toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -812,6 +816,7 @@ summary span {
 }
 
 .suggestion {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -834,6 +839,40 @@ summary span {
 
 .suggestion:hover {
   border-color: var(--ink);
+}
+
+/* Fix list placeholder: static blocks in --line, sized like the parts of a real fix row. */
+.skel {
+  display: block;
+  flex-shrink: 0;
+  background: var(--line);
+}
+
+.skel--role {
+  width: 20px;
+  height: 20px;
+}
+
+.skel--raw {
+  width: 96px;
+  height: 13px;
+}
+
+/* Holds the arrow icon's width only; nothing is drawn there. */
+.skel--arrow {
+  width: 18px;
+  height: 18px;
+  background: none;
+}
+
+.skel--suggestion {
+  width: 120px;
+  height: 36px;
+}
+
+.skel--icon-btn {
+  width: 36px;
+  height: 36px;
 }
 
 .suggestion[aria-pressed="true"] {
@@ -883,8 +922,11 @@ summary span {
   border-top: 1px solid var(--line);
 }
 
+/* Fixed layout: the header row sets the column widths, so the columns do not move when the rows
+   arrive. Role columns share what the first five leave. */
 .preview {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: var(--text-cell);
   line-height: 1.35;
@@ -899,6 +941,16 @@ summary span {
   text-align: left;
   vertical-align: middle;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview thead .preview__wide {
+  width: 7%;
+}
+
+.preview thead .preview__partner {
+  width: 15%;
 }
 
 .preview thead th {
@@ -1043,6 +1095,7 @@ summary span {
 }
 
 .opp-row {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--space-5);
@@ -1051,7 +1104,6 @@ summary span {
   padding-block: var(--space-4);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
-  text-decoration: none;
   transition: background-color var(--dur-fast) var(--ease);
 }
 
@@ -1059,7 +1111,25 @@ summary span {
   background: var(--raised);
 }
 
-.opp-row:focus-visible {
+/* The link wraps only the team name; its ::after stretches over the row so the row is the target. */
+.opp-row__link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.opp-row__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.opp-row__link:focus-visible {
+  outline: none;
+}
+
+.opp-row__link:focus-visible::after {
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
@@ -1079,11 +1149,17 @@ summary span {
   background: none;
 }
 
+/* Inline blocks one em tall sit inside the text line, so the row keeps the real line height. */
 .opp-skeleton {
-  display: block;
+  display: inline-block;
   width: 40%;
-  height: 2.5rem;
+  height: 1em;
+  vertical-align: top;
   background: var(--line);
+}
+
+.opp-row--skeleton .stat__skel {
+  width: 4ch;
 }
 
 .opp-row__arrow {
@@ -1093,8 +1169,10 @@ summary span {
   color: var(--accent);
 }
 
+/* Number over label. align-content keeps the label under its number when the box is taller. */
 .stat {
   display: grid;
+  align-content: start;
   gap: 2px;
 }
 
@@ -1144,6 +1222,15 @@ summary span {
 .stat-row .stat__num {
   font-size: var(--text-cell);
   line-height: 1.35;
+}
+
+/* Placeholder number before the data arrives: a static --line bar inside the number's text line,
+   so the line keeps its real height. */
+.stat__skel {
+  display: inline-block;
+  height: 1em;
+  vertical-align: middle;
+  background: var(--line);
 }
 
 .tournaments {
@@ -1210,9 +1297,19 @@ summary span {
   display: contents;
 }
 
+/* Placeholders while the board loads: a 32px tile square and the player line. */
 .board__skeleton {
   display: block;
+  width: 32px;
   height: 32px;
+  background: var(--line);
+}
+
+.board__skeleton-name {
+  display: inline-block;
+  width: 8ch;
+  height: 1em;
+  vertical-align: middle;
   background: var(--line);
 }
 
@@ -1659,10 +1756,11 @@ summary span {
   right: 0;
   z-index: 20;
   display: grid;
+  align-content: start;
   gap: var(--space-5);
   min-height: 100%;
   padding: var(--space-4);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
   background: var(--raised);
   animation: detail-in var(--dur-panel) var(--ease);
 }
@@ -1700,6 +1798,7 @@ summary span {
 .detail__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: var(--space-4);
 }
 
@@ -1711,11 +1810,13 @@ summary span {
 .detail__forecast {
   display: grid;
   grid-template-columns: repeat(var(--games, 5), minmax(0, 1fr));
+  align-items: start;
   border-top: 1px solid var(--line);
 }
 
 .detail__forecast > div {
   display: grid;
+  align-content: start;
   gap: 2px;
   padding-top: var(--space-2);
 }
@@ -1773,6 +1874,20 @@ summary span {
     display: grid;
     gap: 2px;
     padding-block: var(--space-1);
+  }
+
+  .preview__rowmeta > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Five 132px role columns after a 160px line column, the widths the filled table had. */
+  .preview {
+    min-width: 820px;
+  }
+
+  .preview thead .preview__n {
+    width: 160px;
   }
 
   .preview tbody th {

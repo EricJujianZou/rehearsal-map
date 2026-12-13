@@ -140,8 +140,11 @@ describe("Import screen", () => {
       ]),
     );
     const row = document.querySelector('.fix-row[data-row="3"][data-role="jungle"]') as HTMLElement;
-    const pressed = row.querySelector('button.suggestion[aria-pressed="true"]');
-    expect(pressed?.getAttribute("aria-label")).toBe("Jarvan IV for row 3, jungle");
+    const pressed = within(row).getByRole("button", { pressed: true });
+    expect(pressed.className).toBe("suggestion");
+    // The accessible name starts with the visible champion name, and no aria-label overrides it.
+    expect(within(row).getByRole("button", { name: "Jarvan IV for row 3, jungle" })).toBe(pressed);
+    expect(pressed.hasAttribute("aria-label")).toBe(false);
   });
 
   it("names an edited sheet Pasted sheet and drops fixes on changed lines", async () => {
@@ -181,10 +184,17 @@ describe("Import screen", () => {
     await waitFor(() => expect(currentLoadingLabel()).toBe("Reading sheet"), { timeout: 2000 });
     expect(screen.getByRole("table").getAttribute("aria-busy")).toBe("true");
     expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(true);
+    // Skeleton rows hold the fix list's place; they are hidden from the accessibility tree.
+    const skeleton = document.querySelector(".fix-list--skeleton") as HTMLElement;
+    expect(skeleton.getAttribute("aria-hidden")).toBe("true");
+    expect(skeleton.querySelectorAll(".fix-row")).toHaveLength(3);
+    expect(screen.queryByRole("list", { name: "Cells to fix" })).toBeNull();
 
     release();
     await screen.findByRole("button", { name: "Save 2 games" });
     expect(screen.getByRole("table").getAttribute("aria-busy")).toBe("false");
+    expect(document.querySelector(".fix-list--skeleton")).toBeNull();
+    expect(screen.getByRole("list", { name: "Cells to fix" })).toBeTruthy();
   });
 
   it("shows the server's message when the sheet is too large", async () => {
@@ -196,5 +206,7 @@ describe("Import screen", () => {
     render(<ImportScreen />);
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("The sheet is over 200 KB.");
+    // No preview is coming, so the skeleton rows go.
+    expect(document.querySelector(".fix-list--skeleton")).toBeNull();
   });
 });

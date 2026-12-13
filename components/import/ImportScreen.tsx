@@ -14,7 +14,7 @@ import { ensureWorkspace } from "@/lib/client/workspace";
 import { ROLE_LABEL } from "@/components/RoleIcon";
 import { ROLES, type CellFix, type ImportPreview, type Role } from "@/lib/types";
 import { ChampionPicker } from "./ChampionPicker";
-import { FixList, type FixItem } from "./FlagFix";
+import { FixList, FixListSkeleton, type FixItem } from "./FlagFix";
 import { PasteBox } from "./PasteBox";
 import { PreviewTable } from "./PreviewTable";
 
@@ -184,6 +184,10 @@ export function ImportScreen() {
   const dirty = savedKey !== currentKey;
   const title = sample && text === sample.text ? sample.name : PASTED_TITLE;
   const games = preview?.games ?? 0;
+  // Until the first preview arrives the fix list keeps its place with skeleton rows. A load or
+  // preview error, or an empty paste box, means no preview is on its way.
+  const waitingForPreview =
+    preview === null && !loadError && !previewError && (workspaceId === null || text.trim() !== "");
   const pickerLabel = picking
     ? `Champion for row ${picking.row}, ${ROLE_LABEL[picking.role].toLowerCase()}`
     : "Champion";
@@ -208,7 +212,11 @@ export function ImportScreen() {
         </header>
 
         <div className="import__fixes">
-          <FixList items={items} champions={champions} onChoose={choose} onSearch={setPicking} />
+          {waitingForPreview ? (
+            <FixListSkeleton />
+          ) : (
+            <FixList items={items} champions={champions} onChoose={choose} onSearch={setPicking} />
+          )}
         </div>
 
         <div className="import__side">

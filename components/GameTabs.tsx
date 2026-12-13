@@ -48,7 +48,8 @@ export function GameTabs({ games, value, onChange, controls }: Props) {
           tabIndex={g === value ? 0 : -1}
           onClick={() => onChange(g)}
         >
-          Game {g}
+          {/* Five 40px buttons on a phone fit the number only; the word stays in the name. */}
+          <span className="sr-only">Game</span> {g}
         </button>
       ))}
     </div>

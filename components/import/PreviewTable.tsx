@@ -49,7 +49,7 @@ export function PreviewTable({ preview, champions }: Props) {
               <span className="sr-only">Line</span>
             </th>
             <th scope="col" className="preview__wide">Date</th>
-            <th scope="col" className="preview__wide">Partner</th>
+            <th scope="col" className="preview__wide preview__partner">Partner</th>
             <th scope="col" className="preview__wide">Side</th>
             <th scope="col" className="preview__wide">Result</th>
             {ROLES.map((role) => (

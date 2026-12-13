@@ -44,8 +44,32 @@ function Rates({ rates, champions, verb }: { rates: Rate[]; champions: ChampionM
   );
 }
 
-function Skeleton() {
-  return <span className="board__skeleton" />;
+/** ARCH.md: up to 6 bans and the top 3 picks per cell. */
+const BAN_SLOTS = 6;
+const PICK_SLOTS = 3;
+
+/**
+ * Static --line blocks laid out like a filled cell (tile squares over a count line, and the
+ * player line for picks), so every row already has its final height when the data arrives.
+ */
+function Skeleton({ slots, player = false }: { slots: number; player?: boolean }) {
+  return (
+    <>
+      {player ? (
+        <span className="board__player" aria-hidden="true">
+          <span className="board__skeleton-name" />
+        </span>
+      ) : null}
+      <span className="board__tiles" aria-hidden="true">
+        {Array.from({ length: slots }, (_, i) => (
+          <span key={i} className="rate">
+            <span className="board__skeleton" />
+            <span className="small mono soft">{" "}</span>
+          </span>
+        ))}
+      </span>
+    </>
+  );
 }
 
 export function TendencyBoard({ id, data, champions, phoneGame, label }: Props) {
@@ -81,7 +105,11 @@ export function TendencyBoard({ id, data, champions, phoneGame, label }: Props) 
           const t = byGame.get(g);
           return (
             <div key={g} role="cell" className="board__cell" data-game={g} data-phone-hidden={g !== phoneGame}>
-              {data === null ? <Skeleton /> : t ? <Rates rates={t.bans} champions={champions} verb="banned" /> : null}
+              {data === null ? (
+                <Skeleton slots={BAN_SLOTS} />
+              ) : t ? (
+                <Rates rates={t.bans} champions={champions} verb="banned" />
+              ) : null}
             </div>
           );
         })}
@@ -97,7 +125,7 @@ export function TendencyBoard({ id, data, champions, phoneGame, label }: Props) 
             return (
               <div key={g} role="cell" className="board__cell" data-game={g} data-phone-hidden={g !== phoneGame}>
                 {data === null ? (
-                  <Skeleton />
+                  <Skeleton slots={PICK_SLOTS} player />
                 ) : picks ? (
                   <>
                     <span className="board__player">{picks.player}</span>
