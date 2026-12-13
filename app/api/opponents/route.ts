@@ -1,40 +1,37 @@
-// Stub written by the scaffolder from the ARCH.md example for GET /api/opponents?team={teamSlug}.
-// The backend builder replaces it. The x-stub header tells the API smoke test to skip.
-import type { OpponentsResponse } from "@/lib/types";
+// GET /api/opponents?team={teamSlug}: opponents that have a forecast against the team.
+import type { OpponentSummary, OpponentsResponse } from "@/lib/types";
+import { badRequest, handle, json } from "@/lib/server/http";
+import { forecastsFor, getSnapshot, getTeam, headToHeadSeries } from "@/lib/server/snapshot";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const example: OpponentsResponse = {
-    "team": {
-      "slug": "cloud9",
-      "name": "Cloud9"
-    },
-    "opponents": [
-      {
-        "team": {
-          "slug": "team-liquid",
-          "name": "Team Liquid"
-        },
-        "games": 108,
-        "series": 41,
-        "lastPlayed": "2026-10-30",
-        "seriesVsUs": 6
-      }
-    ],
-    "snapshot": {
-      "fetchedAt": "2026-12-14T03:20:00Z",
-      "firstGame": "2026-01-17",
-      "lastGame": "2026-11-08",
-      "latestPatch": "26.20",
-      "ddragonVersion": "16.24.1",
-      "games": 912,
-      "source": "Leaguepedia",
-      "sourceUrl": "https://lol.fandom.com",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://www.fandom.com/licensing"
-    }
-  };
+export function GET(req: Request) {
+  return handle(() => {
+    const slug = new URL(req.url).searchParams.get("team");
+    if (!slug) throw badRequest("Query parameter team is required");
+    const team = getTeam(slug);
+    if (!team) throw badRequest(`${slug} is not a snapshot team`);
 
-export function GET() {
-  return Response.json(example, { status: 200, headers: { "x-stub": "1" } });
+    const opponents: OpponentSummary[] = [];
+    for (const f of forecastsFor(slug)) {
+      const opp = getTeam(f.opponent);
+      if (!opp) continue;
+      opponents.push({
+        team: opp.team,
+        games: opp.games,
+        series: opp.series,
+        lastPlayed: opp.lastPlayed,
+        seriesVsUs: headToHeadSeries(slug, f.opponent),
+      });
+    }
+    opponents.sort(
+      (a, b) =>
+        b.seriesVsUs - a.seriesVsUs ||
+        (a.lastPlayed < b.lastPlayed ? 1 : a.lastPlayed > b.lastPlayed ? -1 : 0) ||
+        (a.team.slug < b.team.slug ? -1 : a.team.slug > b.team.slug ? 1 : 0),
+    );
+    const body: OpponentsResponse = { team: team.team, opponents, snapshot: getSnapshot().info };
+    return json(body);
+  });
 }

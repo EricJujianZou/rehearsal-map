@@ -1,53 +1,26 @@
-// Stub written by the scaffolder from the ARCH.md example for POST /api/w/{workspaceId}/scrims.
-// The backend builder replaces it. The x-stub header tells the API smoke test to skip.
+// POST /api/w/{workspaceId}/scrims: save the parsed sheet as the workspace's imported scrim games.
 import type { SaveScrimsResponse } from "@/lib/types";
+import { badRequest, handle, json, readJsonObject } from "@/lib/server/http";
+import { parseImport, readImportBody } from "@/lib/server/import/parse";
+import { saveImport } from "@/lib/server/scrims";
+import { aliasIndex, isChampion } from "@/lib/server/snapshot";
+import { requireWorkspace, toWorkspace } from "@/lib/server/workspaces";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const example: SaveScrimsResponse = {
-    "workspace": {
-      "id": "w_7k2m9q4xa1bz",
-      "team": {
-        "slug": "cloud9",
-        "name": "Cloud9"
-      },
-      "players": [
-        {
-          "role": "top",
-          "name": "Thanatos",
-          "games": 104
-        },
-        {
-          "role": "jungle",
-          "name": "Blaber",
-          "games": 107
-        },
-        {
-          "role": "mid",
-          "name": "Loki",
-          "games": 107
-        },
-        {
-          "role": "bot",
-          "name": "Tactical",
-          "games": 107
-        },
-        {
-          "role": "support",
-          "name": "Vulcan",
-          "games": 107
-        }
-      ],
-      "scrimGames": 2,
-      "unresolvedCells": 0,
-      "lastOpponent": null,
-      "latestPlanId": null,
-      "createdAt": "2027-01-06T17:02:11Z"
-    },
-    "saved": 2,
-    "unresolvedCells": 0
-  };
+export function POST(req: Request, ctx: { params: Promise<{ workspaceId: string }> }) {
+  return handle(async () => {
+    const { workspaceId } = await ctx.params;
+    const row = requireWorkspace(workspaceId);
+    const { text, fixes } = readImportBody(await readJsonObject(req));
+    // The server parses the text again; it never trusts a client-side parse.
+    const { preview, rejected } = parseImport(text, fixes, { index: aliasIndex(), isChampion });
+    if (rejected.length) throw badRequest(rejected[0].reason);
+    if (preview.games === 0) throw badRequest("The pasted text has no games");
 
-export function POST() {
-  return Response.json(example, { status: 201, headers: { "x-stub": "1" } });
+    const { saved, unresolvedCells } = saveImport(row.id, text, fixes, preview);
+    const body: SaveScrimsResponse = { workspace: toWorkspace(row.id), saved, unresolvedCells };
+    return json(body, 201);
+  });
 }
