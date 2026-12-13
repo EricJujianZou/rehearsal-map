@@ -39,7 +39,7 @@ export interface Reply {
   body: unknown;
 }
 
-type Override = (call: Call) => Reply | Promise<Reply> | undefined;
+type Override = (call: Call) => Reply | undefined | Promise<Reply | undefined>;
 
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -76,9 +76,13 @@ export function mockApi(override?: Override): Call[] {
   return calls;
 }
 
-/** A known workspace id in localStorage, so screens call GET /api/w/{id} instead of creating one. */
+/**
+ * A known workspace id in localStorage, so screens call GET /api/w/{id} instead of creating one.
+ * The sample sheet is stored with it, as the client does when it creates a workspace.
+ */
 export function storeWorkspaceId(id = workspace.workspace.id): void {
   window.localStorage.setItem(KEYS.workspace, id);
+  window.localStorage.setItem(KEYS.sampleSheet, JSON.stringify(workspaceCreate.sampleSheet));
 }
 
 export function resetClientState(): void {
