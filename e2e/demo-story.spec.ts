@@ -195,7 +195,7 @@ test('4. 1:35 to 2:10. Plan rail on the Map screen. Criterion: Design. The coach
     await key.click();
     await expect(key).toHaveAttribute('aria-pressed', 'true');
   }
-  await expect(page.getByLabel('Games per block')).toHaveText('3');
+  await expect(page.getByLabel('Games per block', { exact: true })).toHaveText('3');
 
   const planLoad = page.waitForResponse(api('POST', /^\/api\/w\/[^/]+\/plans$/), SLOW);
   await page.getByRole('button', { name: 'Plan', exact: true }).click();
