@@ -558,7 +558,9 @@ summary span {
 @media (max-width: 720px) {
   .site-header__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    /* The second column has a fixed width, so the theme toggle stays at the
+       right edge whether or not the loading status line shows. */
+    grid-template-columns: minmax(0, 1fr) 120px;
     grid-template-areas:
       "mark toggle"
       "nav status";
@@ -571,6 +573,7 @@ summary span {
   }
   .site-header .theme-toggle {
     grid-area: toggle;
+    justify-self: end;
   }
   .site-nav {
     grid-area: nav;
@@ -733,6 +736,7 @@ summary span {
 .import__fixes {
   grid-column: 1 / 9;
   grid-row: 2;
+  container: fixes / inline-size;
 }
 
 .import__side {
@@ -760,6 +764,7 @@ summary span {
 
 .fix-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid var(--line);
 }
 
@@ -813,6 +818,15 @@ summary span {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* In a narrow fix column (phones, and tablets where the column is 8 of 12), the choices always
+   start their own line. Skeleton rows and real rows then wrap the same way, so the list keeps
+   its height when the preview arrives, whatever the champion names are. */
+@container fixes (max-width: 600px) {
+  .fix-row__choices {
+    width: 100%;
+  }
 }
 
 .suggestion {
@@ -873,6 +887,12 @@ summary span {
 .skel--icon-btn {
   width: 36px;
   height: 36px;
+}
+
+/* The placeholder choices stay on one line at every width; a block that does not fit is cut. */
+.fix-list--skeleton .fix-row__choices {
+  flex-wrap: nowrap;
+  overflow: hidden;
 }
 
 .suggestion[aria-pressed="true"] {
