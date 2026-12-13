@@ -1,0 +1,1441 @@
+{
+  "ddragonVersion": "16.24.1",
+  "champions": [
+    {
+      "id": "Aatrox",
+      "name": "Aatrox",
+      "icon": "/champions/Aatrox.png",
+      "aliases": [
+        "aatrox"
+      ]
+    },
+    {
+      "id": "Ahri",
+      "name": "Ahri",
+      "icon": "/champions/Ahri.png",
+      "aliases": [
+        "ahri"
+      ]
+    },
+    {
+      "id": "Akali",
+      "name": "Akali",
+      "icon": "/champions/Akali.png",
+      "aliases": [
+        "akali"
+      ]
+    },
+    {
+      "id": "Akshan",
+      "name": "Akshan",
+      "icon": "/champions/Akshan.png",
+      "aliases": [
+        "akshan"
+      ]
+    },
+    {
+      "id": "Alistar",
+      "name": "Alistar",
+      "icon": "/champions/Alistar.png",
+      "aliases": [
+        "ali",
+        "alistar"
+      ]
+    },
+    {
+      "id": "Ambessa",
+      "name": "Ambessa",
+      "icon": "/champions/Ambessa.png",
+      "aliases": [
+        "ambessa"
+      ]
+    },
+    {
+      "id": "Amumu",
+      "name": "Amumu",
+      "icon": "/champions/Amumu.png",
+      "aliases": [
+        "amumu"
+      ]
+    },
+    {
+      "id": "Anivia",
+      "name": "Anivia",
+      "icon": "/champions/Anivia.png",
+      "aliases": [
+        "anivia"
+      ]
+    },
+    {
+      "id": "Annie",
+      "name": "Annie",
+      "icon": "/champions/Annie.png",
+      "aliases": [
+        "annie"
+      ]
+    },
+    {
+      "id": "Aphelios",
+      "name": "Aphelios",
+      "icon": "/champions/Aphelios.png",
+      "aliases": [
+        "aph",
+        "aphelios"
+      ]
+    },
+    {
+      "id": "Ashe",
+      "name": "Ashe",
+      "icon": "/champions/Ashe.png",
+      "aliases": [
+        "ashe"
+      ]
+    },
+    {
+      "id": "AurelionSol",
+      "name": "Aurelion Sol",
+      "icon": "/champions/AurelionSol.png",
+      "aliases": [
+        "asol",
+        "aurelion",
+        "aurelionsol"
+      ]
+    },
+    {
+      "id": "Aurora",
+      "name": "Aurora",
+      "icon": "/champions/Aurora.png",
+      "aliases": [
+        "aurora"
+      ]
+    },
+    {
+      "id": "Azir",
+      "name": "Azir",
+      "icon": "/champions/Azir.png",
+      "aliases": [
+        "azir"
+      ]
+    },
+    {
+      "id": "Bard",
+      "name": "Bard",
+      "icon": "/champions/Bard.png",
+      "aliases": [
+        "bard"
+      ]
+    },
+    {
+      "id": "Belveth",
+      "name": "Bel'Veth",
+      "icon": "/champions/Belveth.png",
+      "aliases": [
+        "belveth"
+      ]
+    },
+    {
+      "id": "Blitzcrank",
+      "name": "Blitzcrank",
+      "icon": "/champions/Blitzcrank.png",
+      "aliases": [
+        "blitz",
+        "blitzcrank"
+      ]
+    },
+    {
+      "id": "Brand",
+      "name": "Brand",
+      "icon": "/champions/Brand.png",
+      "aliases": [
+        "brand"
+      ]
+    },
+    {
+      "id": "Braum",
+      "name": "Braum",
+      "icon": "/champions/Braum.png",
+      "aliases": [
+        "braum"
+      ]
+    },
+    {
+      "id": "Briar",
+      "name": "Briar",
+      "icon": "/champions/Briar.png",
+      "aliases": [
+        "briar"
+      ]
+    },
+    {
+      "id": "Caitlyn",
+      "name": "Caitlyn",
+      "icon": "/champions/Caitlyn.png",
+      "aliases": [
+        "cait",
+        "caitlyn"
+      ]
+    },
+    {
+      "id": "Camille",
+      "name": "Camille",
+      "icon": "/champions/Camille.png",
+      "aliases": [
+        "camille"
+      ]
+    },
+    {
+      "id": "Cassiopeia",
+      "name": "Cassiopeia",
+      "icon": "/champions/Cassiopeia.png",
+      "aliases": [
+        "cass",
+        "cassiopeia"
+      ]
+    },
+    {
+      "id": "Chogath",
+      "name": "Cho'Gath",
+      "icon": "/champions/Chogath.png",
+      "aliases": [
+        "chogath"
+      ]
+    },
+    {
+      "id": "Corki",
+      "name": "Corki",
+      "icon": "/champions/Corki.png",
+      "aliases": [
+        "corki"
+      ]
+    },
+    {
+      "id": "Darius",
+      "name": "Darius",
+      "icon": "/champions/Darius.png",
+      "aliases": [
+        "darius"
+      ]
+    },
+    {
+      "id": "Diana",
+      "name": "Diana",
+      "icon": "/champions/Diana.png",
+      "aliases": [
+        "diana"
+      ]
+    },
+    {
+      "id": "DrMundo",
+      "name": "Dr. Mundo",
+      "icon": "/champions/DrMundo.png",
+      "aliases": [
+        "drmundo",
+        "mundo"
+      ]
+    },
+    {
+      "id": "Draven",
+      "name": "Draven",
+      "icon": "/champions/Draven.png",
+      "aliases": [
+        "draven"
+      ]
+    },
+    {
+      "id": "Ekko",
+      "name": "Ekko",
+      "icon": "/champions/Ekko.png",
+      "aliases": [
+        "ekko"
+      ]
+    },
+    {
+      "id": "Elise",
+      "name": "Elise",
+      "icon": "/champions/Elise.png",
+      "aliases": [
+        "elise"
+      ]
+    },
+    {
+      "id": "Evelynn",
+      "name": "Evelynn",
+      "icon": "/champions/Evelynn.png",
+      "aliases": [
+        "eve",
+        "evelynn"
+      ]
+    },
+    {
+      "id": "Ezreal",
+      "name": "Ezreal",
+      "icon": "/champions/Ezreal.png",
+      "aliases": [
+        "ez",
+        "ezreal"
+      ]
+    },
+    {
+      "id": "Fiddlesticks",
+      "name": "Fiddlesticks",
+      "icon": "/champions/Fiddlesticks.png",
+      "aliases": [
+        "fiddlesticks"
+      ]
+    },
+    {
+      "id": "Fiora",
+      "name": "Fiora",
+      "icon": "/champions/Fiora.png",
+      "aliases": [
+        "fiora"
+      ]
+    },
+    {
+      "id": "Fizz",
+      "name": "Fizz",
+      "icon": "/champions/Fizz.png",
+      "aliases": [
+        "fizz"
+      ]
+    },
+    {
+      "id": "Galio",
+      "name": "Galio",
+      "icon": "/champions/Galio.png",
+      "aliases": [
+        "galio"
+      ]
+    },
+    {
+      "id": "Gangplank",
+      "name": "Gangplank",
+      "icon": "/champions/Gangplank.png",
+      "aliases": [
+        "gangplank",
+        "gp"
+      ]
+    },
+    {
+      "id": "Garen",
+      "name": "Garen",
+      "icon": "/champions/Garen.png",
+      "aliases": [
+        "garen"
+      ]
+    },
+    {
+      "id": "Gnar",
+      "name": "Gnar",
+      "icon": "/champions/Gnar.png",
+      "aliases": [
+        "gnar"
+      ]
+    },
+    {
+      "id": "Gragas",
+      "name": "Gragas",
+      "icon": "/champions/Gragas.png",
+      "aliases": [
+        "gragas"
+      ]
+    },
+    {
+      "id": "Graves",
+      "name": "Graves",
+      "icon": "/champions/Graves.png",
+      "aliases": [
+        "graves"
+      ]
+    },
+    {
+      "id": "Gwen",
+      "name": "Gwen",
+      "icon": "/champions/Gwen.png",
+      "aliases": [
+        "gwen"
+      ]
+    },
+    {
+      "id": "Hecarim",
+      "name": "Hecarim",
+      "icon": "/champions/Hecarim.png",
+      "aliases": [
+        "heca",
+        "hecarim"
+      ]
+    },
+    {
+      "id": "Heimerdinger",
+      "name": "Heimerdinger",
+      "icon": "/champions/Heimerdinger.png",
+      "aliases": [
+        "heimerdinger"
+      ]
+    },
+    {
+      "id": "Hwei",
+      "name": "Hwei",
+      "icon": "/champions/Hwei.png",
+      "aliases": [
+        "hwei"
+      ]
+    },
+    {
+      "id": "Illaoi",
+      "name": "Illaoi",
+      "icon": "/champions/Illaoi.png",
+      "aliases": [
+        "illaoi"
+      ]
+    },
+    {
+      "id": "Irelia",
+      "name": "Irelia",
+      "icon": "/champions/Irelia.png",
+      "aliases": [
+        "irelia"
+      ]
+    },
+    {
+      "id": "Ivern",
+      "name": "Ivern",
+      "icon": "/champions/Ivern.png",
+      "aliases": [
+        "ivern"
+      ]
+    },
+    {
+      "id": "Janna",
+      "name": "Janna",
+      "icon": "/champions/Janna.png",
+      "aliases": [
+        "janna"
+      ]
+    },
+    {
+      "id": "JarvanIV",
+      "name": "Jarvan IV",
+      "icon": "/champions/JarvanIV.png",
+      "aliases": [
+        "j4",
+        "jarvan",
+        "jarvaniv"
+      ]
+    },
+    {
+      "id": "Jax",
+      "name": "Jax",
+      "icon": "/champions/Jax.png",
+      "aliases": [
+        "jax"
+      ]
+    },
+    {
+      "id": "Jayce",
+      "name": "Jayce",
+      "icon": "/champions/Jayce.png",
+      "aliases": [
+        "jayce"
+      ]
+    },
+    {
+      "id": "Jhin",
+      "name": "Jhin",
+      "icon": "/champions/Jhin.png",
+      "aliases": [
+        "jhin"
+      ]
+    },
+    {
+      "id": "Jinx",
+      "name": "Jinx",
+      "icon": "/champions/Jinx.png",
+      "aliases": [
+        "jinx"
+      ]
+    },
+    {
+      "id": "KSante",
+      "name": "K'Sante",
+      "icon": "/champions/KSante.png",
+      "aliases": [
+        "ksante"
+      ]
+    },
+    {
+      "id": "Kaisa",
+      "name": "Kai'Sa",
+      "icon": "/champions/Kaisa.png",
+      "aliases": [
+        "kaisa"
+      ]
+    },
+    {
+      "id": "Kalista",
+      "name": "Kalista",
+      "icon": "/champions/Kalista.png",
+      "aliases": [
+        "kalista"
+      ]
+    },
+    {
+      "id": "Karma",
+      "name": "Karma",
+      "icon": "/champions/Karma.png",
+      "aliases": [
+        "karma"
+      ]
+    },
+    {
+      "id": "Karthus",
+      "name": "Karthus",
+      "icon": "/champions/Karthus.png",
+      "aliases": [
+        "karthus"
+      ]
+    },
+    {
+      "id": "Kassadin",
+      "name": "Kassadin",
+      "icon": "/champions/Kassadin.png",
+      "aliases": [
+        "kassadin"
+      ]
+    },
+    {
+      "id": "Katarina",
+      "name": "Katarina",
+      "icon": "/champions/Katarina.png",
+      "aliases": [
+        "katarina"
+      ]
+    },
+    {
+      "id": "Kayle",
+      "name": "Kayle",
+      "icon": "/champions/Kayle.png",
+      "aliases": [
+        "kayle"
+      ]
+    },
+    {
+      "id": "Kayn",
+      "name": "Kayn",
+      "icon": "/champions/Kayn.png",
+      "aliases": [
+        "kayn"
+      ]
+    },
+    {
+      "id": "Kennen",
+      "name": "Kennen",
+      "icon": "/champions/Kennen.png",
+      "aliases": [
+        "kennen"
+      ]
+    },
+    {
+      "id": "Khazix",
+      "name": "Kha'Zix",
+      "icon": "/champions/Khazix.png",
+      "aliases": [
+        "khazix"
+      ]
+    },
+    {
+      "id": "Kindred",
+      "name": "Kindred",
+      "icon": "/champions/Kindred.png",
+      "aliases": [
+        "kindred"
+      ]
+    },
+    {
+      "id": "Kled",
+      "name": "Kled",
+      "icon": "/champions/Kled.png",
+      "aliases": [
+        "kled"
+      ]
+    },
+    {
+      "id": "KogMaw",
+      "name": "Kog'Maw",
+      "icon": "/champions/KogMaw.png",
+      "aliases": [
+        "kog",
+        "kogmaw"
+      ]
+    },
+    {
+      "id": "Leblanc",
+      "name": "LeBlanc",
+      "icon": "/champions/Leblanc.png",
+      "aliases": [
+        "lb",
+        "leblanc"
+      ]
+    },
+    {
+      "id": "LeeSin",
+      "name": "Lee Sin",
+      "icon": "/champions/LeeSin.png",
+      "aliases": [
+        "lee",
+        "leesin"
+      ]
+    },
+    {
+      "id": "Leona",
+      "name": "Leona",
+      "icon": "/champions/Leona.png",
+      "aliases": [
+        "leona"
+      ]
+    },
+    {
+      "id": "Lillia",
+      "name": "Lillia",
+      "icon": "/champions/Lillia.png",
+      "aliases": [
+        "lillia"
+      ]
+    },
+    {
+      "id": "Lissandra",
+      "name": "Lissandra",
+      "icon": "/champions/Lissandra.png",
+      "aliases": [
+        "lissandra"
+      ]
+    },
+    {
+      "id": "Locke",
+      "name": "Locke",
+      "icon": "/champions/Locke.png",
+      "aliases": [
+        "locke"
+      ]
+    },
+    {
+      "id": "Lucian",
+      "name": "Lucian",
+      "icon": "/champions/Lucian.png",
+      "aliases": [
+        "lucian"
+      ]
+    },
+    {
+      "id": "Lulu",
+      "name": "Lulu",
+      "icon": "/champions/Lulu.png",
+      "aliases": [
+        "lulu"
+      ]
+    },
+    {
+      "id": "Lux",
+      "name": "Lux",
+      "icon": "/champions/Lux.png",
+      "aliases": [
+        "lux"
+      ]
+    },
+    {
+      "id": "Malphite",
+      "name": "Malphite",
+      "icon": "/champions/Malphite.png",
+      "aliases": [
+        "malphite"
+      ]
+    },
+    {
+      "id": "Malzahar",
+      "name": "Malzahar",
+      "icon": "/champions/Malzahar.png",
+      "aliases": [
+        "malzahar"
+      ]
+    },
+    {
+      "id": "Maokai",
+      "name": "Maokai",
+      "icon": "/champions/Maokai.png",
+      "aliases": [
+        "mao",
+        "maokai"
+      ]
+    },
+    {
+      "id": "MasterYi",
+      "name": "Master Yi",
+      "icon": "/champions/MasterYi.png",
+      "aliases": [
+        "master",
+        "masteryi",
+        "yi"
+      ]
+    },
+    {
+      "id": "Mel",
+      "name": "Mel",
+      "icon": "/champions/Mel.png",
+      "aliases": [
+        "mel"
+      ]
+    },
+    {
+      "id": "Milio",
+      "name": "Milio",
+      "icon": "/champions/Milio.png",
+      "aliases": [
+        "milio"
+      ]
+    },
+    {
+      "id": "MissFortune",
+      "name": "Miss Fortune",
+      "icon": "/champions/MissFortune.png",
+      "aliases": [
+        "fortune",
+        "mf",
+        "miss",
+        "missfortune"
+      ]
+    },
+    {
+      "id": "MonkeyKing",
+      "name": "Wukong",
+      "icon": "/champions/MonkeyKing.png",
+      "aliases": [
+        "monkeyking",
+        "wukong"
+      ]
+    },
+    {
+      "id": "Mordekaiser",
+      "name": "Mordekaiser",
+      "icon": "/champions/Mordekaiser.png",
+      "aliases": [
+        "mord",
+        "morde",
+        "mordekaiser"
+      ]
+    },
+    {
+      "id": "Morgana",
+      "name": "Morgana",
+      "icon": "/champions/Morgana.png",
+      "aliases": [
+        "morgana"
+      ]
+    },
+    {
+      "id": "Naafiri",
+      "name": "Naafiri",
+      "icon": "/champions/Naafiri.png",
+      "aliases": [
+        "naafiri"
+      ]
+    },
+    {
+      "id": "Nami",
+      "name": "Nami",
+      "icon": "/champions/Nami.png",
+      "aliases": [
+        "nami"
+      ]
+    },
+    {
+      "id": "Nasus",
+      "name": "Nasus",
+      "icon": "/champions/Nasus.png",
+      "aliases": [
+        "nasus"
+      ]
+    },
+    {
+      "id": "Nautilus",
+      "name": "Nautilus",
+      "icon": "/champions/Nautilus.png",
+      "aliases": [
+        "naut",
+        "nautilus"
+      ]
+    },
+    {
+      "id": "Neeko",
+      "name": "Neeko",
+      "icon": "/champions/Neeko.png",
+      "aliases": [
+        "neeko"
+      ]
+    },
+    {
+      "id": "Nidalee",
+      "name": "Nidalee",
+      "icon": "/champions/Nidalee.png",
+      "aliases": [
+        "nida",
+        "nidalee"
+      ]
+    },
+    {
+      "id": "Nilah",
+      "name": "Nilah",
+      "icon": "/champions/Nilah.png",
+      "aliases": [
+        "nilah"
+      ]
+    },
+    {
+      "id": "Nocturne",
+      "name": "Nocturne",
+      "icon": "/champions/Nocturne.png",
+      "aliases": [
+        "noc",
+        "nocturne"
+      ]
+    },
+    {
+      "id": "Nunu",
+      "name": "Nunu & Willump",
+      "icon": "/champions/Nunu.png",
+      "aliases": [
+        "nunu",
+        "nunuwillump",
+        "willump"
+      ]
+    },
+    {
+      "id": "Olaf",
+      "name": "Olaf",
+      "icon": "/champions/Olaf.png",
+      "aliases": [
+        "olaf"
+      ]
+    },
+    {
+      "id": "Orianna",
+      "name": "Orianna",
+      "icon": "/champions/Orianna.png",
+      "aliases": [
+        "ori",
+        "orianna"
+      ]
+    },
+    {
+      "id": "Ornn",
+      "name": "Ornn",
+      "icon": "/champions/Ornn.png",
+      "aliases": [
+        "ornn"
+      ]
+    },
+    {
+      "id": "Pantheon",
+      "name": "Pantheon",
+      "icon": "/champions/Pantheon.png",
+      "aliases": [
+        "panth",
+        "pantheon"
+      ]
+    },
+    {
+      "id": "Poppy",
+      "name": "Poppy",
+      "icon": "/champions/Poppy.png",
+      "aliases": [
+        "poppy"
+      ]
+    },
+    {
+      "id": "Pyke",
+      "name": "Pyke",
+      "icon": "/champions/Pyke.png",
+      "aliases": [
+        "pyke"
+      ]
+    },
+    {
+      "id": "Qiyana",
+      "name": "Qiyana",
+      "icon": "/champions/Qiyana.png",
+      "aliases": [
+        "qiyana"
+      ]
+    },
+    {
+      "id": "Quinn",
+      "name": "Quinn",
+      "icon": "/champions/Quinn.png",
+      "aliases": [
+        "quinn"
+      ]
+    },
+    {
+      "id": "Rakan",
+      "name": "Rakan",
+      "icon": "/champions/Rakan.png",
+      "aliases": [
+        "rakan"
+      ]
+    },
+    {
+      "id": "Rammus",
+      "name": "Rammus",
+      "icon": "/champions/Rammus.png",
+      "aliases": [
+        "rammus"
+      ]
+    },
+    {
+      "id": "RekSai",
+      "name": "Rek'Sai",
+      "icon": "/champions/RekSai.png",
+      "aliases": [
+        "reksai"
+      ]
+    },
+    {
+      "id": "Rell",
+      "name": "Rell",
+      "icon": "/champions/Rell.png",
+      "aliases": [
+        "rell"
+      ]
+    },
+    {
+      "id": "Renata",
+      "name": "Renata Glasc",
+      "icon": "/champions/Renata.png",
+      "aliases": [
+        "glasc",
+        "renata",
+        "renataglasc"
+      ]
+    },
+    {
+      "id": "Renekton",
+      "name": "Renekton",
+      "icon": "/champions/Renekton.png",
+      "aliases": [
+        "renek",
+        "renekton"
+      ]
+    },
+    {
+      "id": "Rengar",
+      "name": "Rengar",
+      "icon": "/champions/Rengar.png",
+      "aliases": [
+        "rengar"
+      ]
+    },
+    {
+      "id": "Riven",
+      "name": "Riven",
+      "icon": "/champions/Riven.png",
+      "aliases": [
+        "riven"
+      ]
+    },
+    {
+      "id": "Rumble",
+      "name": "Rumble",
+      "icon": "/champions/Rumble.png",
+      "aliases": [
+        "rumble"
+      ]
+    },
+    {
+      "id": "Ryze",
+      "name": "Ryze",
+      "icon": "/champions/Ryze.png",
+      "aliases": [
+        "ryze"
+      ]
+    },
+    {
+      "id": "Samira",
+      "name": "Samira",
+      "icon": "/champions/Samira.png",
+      "aliases": [
+        "samira"
+      ]
+    },
+    {
+      "id": "Sejuani",
+      "name": "Sejuani",
+      "icon": "/champions/Sejuani.png",
+      "aliases": [
+        "sejuani"
+      ]
+    },
+    {
+      "id": "Senna",
+      "name": "Senna",
+      "icon": "/champions/Senna.png",
+      "aliases": [
+        "senna"
+      ]
+    },
+    {
+      "id": "Seraphine",
+      "name": "Seraphine",
+      "icon": "/champions/Seraphine.png",
+      "aliases": [
+        "sera",
+        "seraphine"
+      ]
+    },
+    {
+      "id": "Sett",
+      "name": "Sett",
+      "icon": "/champions/Sett.png",
+      "aliases": [
+        "sett"
+      ]
+    },
+    {
+      "id": "Shaco",
+      "name": "Shaco",
+      "icon": "/champions/Shaco.png",
+      "aliases": [
+        "shaco"
+      ]
+    },
+    {
+      "id": "Shen",
+      "name": "Shen",
+      "icon": "/champions/Shen.png",
+      "aliases": [
+        "shen"
+      ]
+    },
+    {
+      "id": "Shyvana",
+      "name": "Shyvana",
+      "icon": "/champions/Shyvana.png",
+      "aliases": [
+        "shyvana"
+      ]
+    },
+    {
+      "id": "Singed",
+      "name": "Singed",
+      "icon": "/champions/Singed.png",
+      "aliases": [
+        "singed"
+      ]
+    },
+    {
+      "id": "Sion",
+      "name": "Sion",
+      "icon": "/champions/Sion.png",
+      "aliases": [
+        "sion"
+      ]
+    },
+    {
+      "id": "Sivir",
+      "name": "Sivir",
+      "icon": "/champions/Sivir.png",
+      "aliases": [
+        "sivir"
+      ]
+    },
+    {
+      "id": "Skarner",
+      "name": "Skarner",
+      "icon": "/champions/Skarner.png",
+      "aliases": [
+        "skarner"
+      ]
+    },
+    {
+      "id": "Smolder",
+      "name": "Smolder",
+      "icon": "/champions/Smolder.png",
+      "aliases": [
+        "smolder"
+      ]
+    },
+    {
+      "id": "Sona",
+      "name": "Sona",
+      "icon": "/champions/Sona.png",
+      "aliases": [
+        "sona"
+      ]
+    },
+    {
+      "id": "Soraka",
+      "name": "Soraka",
+      "icon": "/champions/Soraka.png",
+      "aliases": [
+        "soraka"
+      ]
+    },
+    {
+      "id": "Swain",
+      "name": "Swain",
+      "icon": "/champions/Swain.png",
+      "aliases": [
+        "swain"
+      ]
+    },
+    {
+      "id": "Sylas",
+      "name": "Sylas",
+      "icon": "/champions/Sylas.png",
+      "aliases": [
+        "sylas"
+      ]
+    },
+    {
+      "id": "Syndra",
+      "name": "Syndra",
+      "icon": "/champions/Syndra.png",
+      "aliases": [
+        "syndra"
+      ]
+    },
+    {
+      "id": "TahmKench",
+      "name": "Tahm Kench",
+      "icon": "/champions/TahmKench.png",
+      "aliases": [
+        "kench",
+        "tahm",
+        "tahmkench",
+        "tk"
+      ]
+    },
+    {
+      "id": "Taliyah",
+      "name": "Taliyah",
+      "icon": "/champions/Taliyah.png",
+      "aliases": [
+        "tali",
+        "taliyah"
+      ]
+    },
+    {
+      "id": "Talon",
+      "name": "Talon",
+      "icon": "/champions/Talon.png",
+      "aliases": [
+        "talon"
+      ]
+    },
+    {
+      "id": "Taric",
+      "name": "Taric",
+      "icon": "/champions/Taric.png",
+      "aliases": [
+        "taric"
+      ]
+    },
+    {
+      "id": "Teemo",
+      "name": "Teemo",
+      "icon": "/champions/Teemo.png",
+      "aliases": [
+        "teemo"
+      ]
+    },
+    {
+      "id": "Thresh",
+      "name": "Thresh",
+      "icon": "/champions/Thresh.png",
+      "aliases": [
+        "thresh"
+      ]
+    },
+    {
+      "id": "Tristana",
+      "name": "Tristana",
+      "icon": "/champions/Tristana.png",
+      "aliases": [
+        "trist",
+        "tristana"
+      ]
+    },
+    {
+      "id": "Trundle",
+      "name": "Trundle",
+      "icon": "/champions/Trundle.png",
+      "aliases": [
+        "trundle"
+      ]
+    },
+    {
+      "id": "Tryndamere",
+      "name": "Tryndamere",
+      "icon": "/champions/Tryndamere.png",
+      "aliases": [
+        "tryndamere"
+      ]
+    },
+    {
+      "id": "TwistedFate",
+      "name": "Twisted Fate",
+      "icon": "/champions/TwistedFate.png",
+      "aliases": [
+        "fate",
+        "tf",
+        "twisted",
+        "twistedfate"
+      ]
+    },
+    {
+      "id": "Twitch",
+      "name": "Twitch",
+      "icon": "/champions/Twitch.png",
+      "aliases": [
+        "twitch"
+      ]
+    },
+    {
+      "id": "Udyr",
+      "name": "Udyr",
+      "icon": "/champions/Udyr.png",
+      "aliases": [
+        "udyr"
+      ]
+    },
+    {
+      "id": "Urgot",
+      "name": "Urgot",
+      "icon": "/champions/Urgot.png",
+      "aliases": [
+        "urgot"
+      ]
+    },
+    {
+      "id": "Varus",
+      "name": "Varus",
+      "icon": "/champions/Varus.png",
+      "aliases": [
+        "varus"
+      ]
+    },
+    {
+      "id": "Vayne",
+      "name": "Vayne",
+      "icon": "/champions/Vayne.png",
+      "aliases": [
+        "vayne"
+      ]
+    },
+    {
+      "id": "Veigar",
+      "name": "Veigar",
+      "icon": "/champions/Veigar.png",
+      "aliases": [
+        "veigar"
+      ]
+    },
+    {
+      "id": "Velkoz",
+      "name": "Vel'Koz",
+      "icon": "/champions/Velkoz.png",
+      "aliases": [
+        "velkoz"
+      ]
+    },
+    {
+      "id": "Vex",
+      "name": "Vex",
+      "icon": "/champions/Vex.png",
+      "aliases": [
+        "vex"
+      ]
+    },
+    {
+      "id": "Vi",
+      "name": "Vi",
+      "icon": "/champions/Vi.png",
+      "aliases": [
+        "vi"
+      ]
+    },
+    {
+      "id": "Viego",
+      "name": "Viego",
+      "icon": "/champions/Viego.png",
+      "aliases": [
+        "viego"
+      ]
+    },
+    {
+      "id": "Viktor",
+      "name": "Viktor",
+      "icon": "/champions/Viktor.png",
+      "aliases": [
+        "vik",
+        "viktor"
+      ]
+    },
+    {
+      "id": "Vladimir",
+      "name": "Vladimir",
+      "icon": "/champions/Vladimir.png",
+      "aliases": [
+        "vlad",
+        "vladimir"
+      ]
+    },
+    {
+      "id": "Volibear",
+      "name": "Volibear",
+      "icon": "/champions/Volibear.png",
+      "aliases": [
+        "voli",
+        "volibear"
+      ]
+    },
+    {
+      "id": "Warwick",
+      "name": "Warwick",
+      "icon": "/champions/Warwick.png",
+      "aliases": [
+        "warwick",
+        "ww"
+      ]
+    },
+    {
+      "id": "Xayah",
+      "name": "Xayah",
+      "icon": "/champions/Xayah.png",
+      "aliases": [
+        "xayah"
+      ]
+    },
+    {
+      "id": "Xerath",
+      "name": "Xerath",
+      "icon": "/champions/Xerath.png",
+      "aliases": [
+        "xerath"
+      ]
+    },
+    {
+      "id": "XinZhao",
+      "name": "Xin Zhao",
+      "icon": "/champions/XinZhao.png",
+      "aliases": [
+        "xin",
+        "xinzhao",
+        "zhao"
+      ]
+    },
+    {
+      "id": "Yasuo",
+      "name": "Yasuo",
+      "icon": "/champions/Yasuo.png",
+      "aliases": [
+        "yasuo"
+      ]
+    },
+    {
+      "id": "Yone",
+      "name": "Yone",
+      "icon": "/champions/Yone.png",
+      "aliases": [
+        "yone"
+      ]
+    },
+    {
+      "id": "Yorick",
+      "name": "Yorick",
+      "icon": "/champions/Yorick.png",
+      "aliases": [
+        "yorick"
+      ]
+    },
+    {
+      "id": "Yunara",
+      "name": "Yunara",
+      "icon": "/champions/Yunara.png",
+      "aliases": [
+        "yunara"
+      ]
+    },
+    {
+      "id": "Yuumi",
+      "name": "Yuumi",
+      "icon": "/champions/Yuumi.png",
+      "aliases": [
+        "yuumi"
+      ]
+    },
+    {
+      "id": "Zaahen",
+      "name": "Zaahen",
+      "icon": "/champions/Zaahen.png",
+      "aliases": [
+        "zaahen"
+      ]
+    },
+    {
+      "id": "Zac",
+      "name": "Zac",
+      "icon": "/champions/Zac.png",
+      "aliases": [
+        "zac"
+      ]
+    },
+    {
+      "id": "Zed",
+      "name": "Zed",
+      "icon": "/champions/Zed.png",
+      "aliases": [
+        "zed"
+      ]
+    },
+    {
+      "id": "Zeri",
+      "name": "Zeri",
+      "icon": "/champions/Zeri.png",
+      "aliases": [
+        "zeri"
+      ]
+    },
+    {
+      "id": "Ziggs",
+      "name": "Ziggs",
+      "icon": "/champions/Ziggs.png",
+      "aliases": [
+        "ziggs"
+      ]
+    },
+    {
+      "id": "Zilean",
+      "name": "Zilean",
+      "icon": "/champions/Zilean.png",
+      "aliases": [
+        "zil",
+        "zilean"
+      ]
+    },
+    {
+      "id": "Zoe",
+      "name": "Zoe",
+      "icon": "/champions/Zoe.png",
+      "aliases": [
+        "zoe"
+      ]
+    },
+    {
+      "id": "Zyra",
+      "name": "Zyra",
+      "icon": "/champions/Zyra.png",
+      "aliases": [
+        "zyra"
+      ]
+    }
+  ]
+}

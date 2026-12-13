@@ -1,0 +1,47 @@
+# Hand-kept champion nicknames for the scrim sheet import: one "alias=ChampionId" per line.
+# The alias is normalized (lower case, letters and digits only); ChampionId is a Data Dragon id.
+# The engine adds each champion's normalized id, normalized name and every name word of 4+ letters
+# on its own, and drops any alias that maps to two champions.
+# Keep every alias 2 or more edits away from "kas": the sample sheet's "Kas" cell must stay a
+# prefix match for Kassadin only (so no "kass", "kat", "kai" or "yas").
+j4=JarvanIV
+tf=TwistedFate
+mf=MissFortune
+gp=Gangplank
+lb=Leblanc
+tk=TahmKench
+xin=XinZhao
+naut=Nautilus
+asol=AurelionSol
+kog=KogMaw
+cass=Cassiopeia
+ez=Ezreal
+voli=Volibear
+mord=Mordekaiser
+morde=Mordekaiser
+wukong=MonkeyKing
+ksante=KSante
+kaisa=Kaisa
+reksai=RekSai
+nunu=Nunu
+lee=LeeSin
+yi=MasterYi
+heca=Hecarim
+blitz=Blitzcrank
+cait=Caitlyn
+trist=Tristana
+vlad=Vladimir
+eve=Evelynn
+noc=Nocturne
+vik=Viktor
+ori=Orianna
+ww=Warwick
+mao=Maokai
+nida=Nidalee
+sera=Seraphine
+ali=Alistar
+zil=Zilean
+tali=Taliyah
+renek=Renekton
+panth=Pantheon
+aph=Aphelios
