@@ -213,15 +213,18 @@ export function ImportScreen() {
 
         <div className="import__side">
           <div className="save-slot">
-            <button
-              type="button"
-              className={`btn${dirty ? " btn--accent" : ""}`}
-              disabled={!preview || games === 0 || saving || !dirty}
-              aria-busy={saving}
-              onClick={save}
-            >
-              {preview ? `Save ${gamesLabel(games)}` : "Save"}
-            </button>
+            {/* After a save, the accent Opponents link takes the Save button's place until the next edit. */}
+            {saved && !dirty ? null : (
+              <button
+                type="button"
+                className="btn btn--accent"
+                disabled={!preview || games === 0 || saving}
+                aria-busy={saving}
+                onClick={save}
+              >
+                {preview ? `Save ${gamesLabel(games)}` : "Save"}
+              </button>
+            )}
             {saved ? (
               <Link
                 href="/opponents"

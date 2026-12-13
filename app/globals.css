@@ -1075,6 +1075,17 @@ summary span {
   gap: var(--space-5);
 }
 
+.opp-row--skeleton:hover {
+  background: none;
+}
+
+.opp-skeleton {
+  display: block;
+  width: 40%;
+  height: 2.5rem;
+  background: var(--line);
+}
+
 .opp-row__arrow {
   grid-column: 12 / 13;
   justify-self: end;
@@ -1184,10 +1195,25 @@ summary span {
   font-weight: 500;
 }
 
+.board-wrap {
+  display: grid;
+  gap: var(--space-3);
+}
+
 .board {
   display: grid;
   grid-template-columns: 32px repeat(5, minmax(0, 1fr));
   border-top: 1px solid var(--line);
+}
+
+.board__row {
+  display: contents;
+}
+
+.board__skeleton {
+  display: block;
+  height: 32px;
+  background: var(--line);
 }
 
 .board__cell {

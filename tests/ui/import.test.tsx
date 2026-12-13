@@ -116,7 +116,8 @@ describe("Import screen", () => {
       ],
     });
     expect(events).toContainEqual({ name: "scrims-saved", data: { games: fixtures.scrimsSave.saved, fixed: 2 } });
-    expect((screen.getByRole("button", { name: "Save 2 games" }) as HTMLButtonElement).disabled).toBe(true);
+    // The link takes the Save button's place until the next edit.
+    expect(screen.queryByRole("button", { name: "Save 2 games" })).toBeNull();
   });
 
   it("picks a champion from the search dialog", async () => {
