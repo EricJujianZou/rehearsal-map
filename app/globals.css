@@ -1137,7 +1137,7 @@ summary span {
 .stat-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: start;
+  align-items: flex-start;
   gap: var(--space-6);
 }
 

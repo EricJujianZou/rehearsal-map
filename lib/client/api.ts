@@ -42,7 +42,7 @@ export function errorMessage(error: unknown): string {
 
 type Method = "GET" | "POST";
 
-function useFixtures(): boolean {
+function fixturesOn(): boolean {
   return process.env.NEXT_PUBLIC_FIXTURES === "1";
 }
 
@@ -62,7 +62,7 @@ async function fixtureFor(method: Method, path: string): Promise<unknown> {
 }
 
 async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
-  if (useFixtures()) return (await fixtureFor(method, path)) as T;
+  if (fixturesOn()) return (await fixtureFor(method, path)) as T;
 
   let res: Response;
   try {
