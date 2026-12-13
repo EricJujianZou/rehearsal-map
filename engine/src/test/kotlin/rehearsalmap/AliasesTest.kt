@@ -39,7 +39,9 @@ class AliasesTest {
     @Test
     fun everyHandAliasResolvesToItsChampion() {
         val byAlias = committed.champions.flatMap { c -> c.aliases.map { it to c.id } }.toMap()
-        loadAliases().forEach { (alias, id) -> assertEquals(id, byAlias[alias], "aliases.txt: $alias=$id") }
+        loadAliases().forEach { h ->
+            assertEquals(h.championId, byAlias[h.alias], "aliases.txt: ${h.alias}=${h.championId}")
+        }
         listOf(
             "j4",
             "tf",

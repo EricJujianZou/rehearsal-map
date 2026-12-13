@@ -13,7 +13,7 @@ import rehearsalmap.model.Rate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Builds one fixture game: [alpha] is the Alpha side with 5 bans and 5 picks in ROLES order. */
+/** Builds one fixture game: `alpha` is the Alpha side with 5 bans and 5 picks in ROLES order. */
 private fun game(
     id: String,
     match: String,

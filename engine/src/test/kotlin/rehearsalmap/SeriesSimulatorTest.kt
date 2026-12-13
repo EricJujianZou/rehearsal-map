@@ -35,11 +35,13 @@ class SeriesSimulatorTest {
     fun noChampionTwiceInOneSeries() {
         val simulator = SeriesSimulator(championCount, a, b)
         val rng = SplittableRandom(20270112)
+        val aBlueGames = IntArray(2)
         repeat(500) { series ->
             val games = simulator.series(rng)
             assertEquals(SERIES_GAMES, games.size)
             val picked = mutableSetOf<Int>()
             games.forEachIndexed { index, game ->
+                aBlueGames[if (game.aBlue) 1 else 0]++
                 val picks = (game.aPicks + game.bPicks).toList()
                 assertTrue(
                     picks.all { it in 0 until championCount },
@@ -63,6 +65,7 @@ class SeriesSimulatorTest {
             }
             assertEquals(50, picked.size, "series $series: 50 different champions")
         }
+        assertTrue(aBlueGames.all { it > 1000 }, "team A plays both sides: red ${aBlueGames[0]}, blue ${aBlueGames[1]}")
     }
 
     @Test

@@ -7,7 +7,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-/** Shared Json instance: field order as declared, nulls written out. */
+/** Shared JSON settings: field order as declared, nulls written out. */
 val JSON = Json {
     encodeDefaults = true
     explicitNulls = true

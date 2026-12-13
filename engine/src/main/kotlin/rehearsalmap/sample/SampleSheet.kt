@@ -89,9 +89,9 @@ private class Row(
 
 private fun weighted(rng: SplittableRandom, items: List<Pair<String, Int>>): String {
     var r = rng.nextInt(items.sumOf { it.second })
-    for ((id, weight) in items) {
-        r -= weight
-        if (r < 0) return id
+    for (item in items) {
+        r -= item.second
+        if (r < 0) return item.first
     }
     return items.last().first
 }
@@ -162,14 +162,20 @@ fun sampleSheet(snapshot: Snapshot, champions: ChampionsFile, hand: List<HandAli
 
     // Nicknames: about a third of the cells whose champion has one, and at least MIN_NICKNAME_CELLS.
     val eligible = rows.indices.flatMap { i -> ROLES.indices.map { i to it } }
-        .filter { (i, role) -> rows[i].cells[role] == byId[rows[i].champions[role]]?.name && rows[i].champions[role] in nicknames }
+        .filter { cell ->
+            val row = rows[cell.first]
+            val role = cell.second
+            row.cells[role] == byId[row.champions[role]]?.name && row.champions[role] in nicknames
+        }
     check(eligible.size >= MIN_NICKNAME_CELLS) { "only ${eligible.size} cells have a nickname in aliases.txt" }
     val chosen = eligible.filter { rng.nextDouble() < NICKNAME_SHARE }.toMutableList()
     eligible.filter { it !in chosen }.take((MIN_NICKNAME_CELLS - chosen.size).coerceAtLeast(0)).forEach { chosen += it }
-    chosen.forEach { (i, role) ->
-        val options = nicknames.getValue(rows[i].champions[role])
+    chosen.forEach { cell ->
+        val row = rows[cell.first]
+        val role = cell.second
+        val options = nicknames.getValue(row.champions[role])
         val alias = options[rng.nextInt(options.size)]
-        rows[i].cells[role] = nicknameText(alias, byId.getValue(rows[i].champions[role]).name)
+        row.cells[role] = nicknameText(alias, byId.getValue(row.champions[role]).name)
     }
 
     val lines = mutableListOf(SAMPLE_HEADER)

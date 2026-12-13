@@ -97,9 +97,9 @@ fun buildOutputs(raw: RawData, hand: List<HandAlias>, log: (String) -> Unit = { 
 
     val teamPages =
         (raw.cloud9Games.flatMap { listOf(it.team1, it.team2) } + FOCUS_TEAM).filter { it.isNotBlank() }.distinct()
-    val (teamsWithGames, teamsWithout) = teamPages.map { TeamGames(it, games) }.partition { it.games.isNotEmpty() }
-    teamsWithout.forEach { log("  team ${it.page} has no kept games, left out") }
-    val teams = teamsWithGames.sortedBy { it.ref.slug }
+    val allTeams = teamPages.map { TeamGames(it, games) }
+    allTeams.filter { it.games.isEmpty() }.forEach { log("  team ${it.page} has no kept games, left out") }
+    val teams = allTeams.filter { it.games.isNotEmpty() }.sortedBy { it.ref.slug }
     val snapshotTeams = teams.map(::buildTeam)
     log("Teams: ${teams.size}")
 
@@ -111,10 +111,15 @@ fun buildOutputs(raw: RawData, hand: List<HandAlias>, log: (String) -> Unit = { 
         )
     }
     val pairs = teams.indices.flatMap { a -> teams.indices.map { b -> a to b } }
-        .filter { (a, b) -> a != b && teams[a].games.size >= MIN_TEAM_GAMES && teams[b].games.size >= MIN_OPPONENT_GAMES }
+        .filter {
+            it.first != it.second &&
+                    teams[it.first].games.size >= MIN_TEAM_GAMES &&
+                    teams[it.second].games.size >= MIN_OPPONENT_GAMES
+        }
     val started = System.nanoTime()
     val forecasts: List<SnapshotForecast> = pairs.indices.toList().parallelStream().map { index ->
-        val (a, b) = pairs[index]
+        val a = pairs[index].first
+        val b = pairs[index].second
         val seed = BASE_SEED + index
         val counts = SeriesSimulator(championIds.size, models[a], models[b]).counts(SIMULATIONS, seed)
         toForecast(teams[a].ref.slug, teams[b].ref.slug, seed, SIMULATIONS, counts, championIds)

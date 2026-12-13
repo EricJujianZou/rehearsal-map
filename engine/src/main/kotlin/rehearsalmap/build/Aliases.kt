@@ -9,7 +9,7 @@ const val ALIASES_PATH = "engine/aliases.txt"
 /** Lower case, ASCII letters and digits only. The TypeScript import parser normalizes cells the same way. */
 fun normalize(text: String): String = text.lowercase().filter { it in 'a'..'z' || it in '0'..'9' }
 
-/** Id for a champion Data Dragon does not know: the name with non-letters removed ("Locke"). */
+/** Id for a champion Data Dragon does not know: the name with every non-letter removed. */
 fun fallbackId(name: String): String = name.filter { it.isLetter() }
 
 /** One `alias=ChampionId` line of engine/aliases.txt. */
@@ -37,10 +37,12 @@ fun ownAliases(id: String, name: String): Set<String> {
 fun aliasTable(champions: List<Pair<String, String>>, hand: List<HandAlias>): Map<String, String> {
     val ids = champions.map { it.first }.toSet()
     val owners = sortedMapOf<String, MutableSet<String>>()
-    champions.forEach { (id, name) -> ownAliases(id, name).forEach { owners.getOrPut(it) { sortedSetOf() } += id } }
-    hand.forEach { (alias, id) ->
-        require(id in ids) { "aliases.txt: unknown champion id '$id' for alias '$alias'" }
-        owners.getOrPut(alias) { sortedSetOf() } += id
+    champions.forEach { champion ->
+        ownAliases(champion.first, champion.second).forEach { owners.getOrPut(it) { sortedSetOf() } += champion.first }
+    }
+    hand.forEach { h ->
+        require(h.championId in ids) { "aliases.txt: unknown champion id '${h.championId}' for alias '${h.alias}'" }
+        owners.getOrPut(h.alias) { sortedSetOf() } += h.championId
     }
     return owners.filterValues { it.size == 1 }.mapValues { it.value.single() }
 }
@@ -80,10 +82,11 @@ fun buildChampions(ddragon: List<DdChampion>, rawNames: Collection<String>, hand
     val table = aliasTable(all, hand)
     val aliasesById = table.entries.groupBy({ it.value }, { it.key })
     val ddIds = ddragon.map { it.id }.toSet()
-    val champions = all.map { (id, name) ->
+    val champions = all.map { champion ->
+        val id = champion.first
         Champion(
             id = id,
-            name = name,
+            name = champion.second,
             icon = if (id in ddIds) "/champions/$id.png" else null,
             aliases = aliasesById[id].orEmpty().sorted(),
         )
