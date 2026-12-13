@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LoadingBar } from "@/components/LoadingBar";
@@ -33,6 +32,13 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Umami analytics as a plain deferred tag, so the tag is in the server HTML (next/script
+            with afterInteractive injects it only on the client, and bin/verify-live reads the HTML). */}
+        <script
+          defer
+          src="https://analytics.ugmi.ca/script.js"
+          data-website-id="ffe1a4fd-c1c7-42b3-a22f-fd02fa283e3a"
+        />
         <link
           rel="preload"
           href="/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
@@ -55,11 +61,6 @@ export default function RootLayout({
           <main className="main">{children}</main>
           <Footer />
         </div>
-        <Script
-          src="https://analytics.ugmi.ca/script.js"
-          data-website-id="ffe1a4fd-c1c7-42b3-a22f-fd02fa283e3a"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
